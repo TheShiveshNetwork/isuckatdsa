@@ -11,9 +11,13 @@ chapter: "10.4"
 
 ### Overview
 
+Cold open, rooftops at dusk, from the storeroom window. Maya has swept the target jar off the shelf entirely and is pointing at the skyline across the street instead, seven rooftops rising and falling like a held breath. "New job," she says. "No target. No number in my head. Find me one rooftop taller than both its neighbours, any rooftop, before the light goes. The tallest rooftop in the city is not the assignment and never was." She sets down a lantern. "Walk uphill, agent. The slope knows things."
+
 Last room of the storeroom tour, and Maya throws away the target jar entirely. No height is being searched for. Instead she climbs onto a crate and looks along the top of the sorted shelves from [[binarysearch]] in the late light: jar heights rising and falling like a skyline, `1, 2, 1, 3, 5, 6, 4`. Her question is a hiker's question. Point at any jar taller than both of its neighbours, with the shelf ends counting as having nothing beyond them, a cliff edge, so an end jar only needs to beat its one real neighbour. Such a jar is a peak. The global tallest jar is always a peak, but Maya does not need the global anything. Any peak will do for the new cafe sign she wants to mount. Find one peak, guaranteed, in logarithmic guesses, without walking the whole skyline.
 
 The skyline walk is binary search with the target replaced by a slope. Stand at the middle jar and look at its right neighbour. If the middle jar is shorter than its right neighbour, the ground is rising to the right, and a peak is guaranteed somewhere uphill in that direction, eventually the shelf edge itself, by the simple fact that rising ground cannot fall forever without topping out. Throw away the left half, climb right. If the middle jar is taller than its right neighbour, the ground is falling to the right, so a peak lives at or to the left of where you stand, the middle jar itself might be it. Throw away the right half, stay at or left of the middle. Every step, the room you keep is guaranteed to contain a peak, and the room halves, exactly the promise-keeping room from [[binarysearch]], except the promise now is not "target inside" but "peak inside", and the comparison that shrinks the room is between neighbours, not against a target. Walking uphill can never miss a peak, because the slope itself testifies that higher ground, and therefore a top, lies ahead of you.
+
+The lantern light climbs the skyline jar by jar, and at every rooftop Maya asks the same quiet question of the slope: up, or down? The buildings answer in heights.
 
 ```js
 // find any local peak by walking uphill - O(log n) guesses, neighbours distinct
@@ -44,3 +48,5 @@ Maya climbs down from the crate with the sign location settled, and the storeroo
 Five rooms, one shrinking room underneath them all. Remember the promise more than any single code block: keep the answer inside the current room, halve the room with every question, and make sure the question you ask is strong enough to condemn half the world. Sorted heights condemn by comparison. Boundaries condemn by direction. Feasibility condemns by monotonicity. A splice condemns by honesty. A slope condemns by direction of climb. Change the question, keep the room.
 
 Maya chalk-writes the last line under the shelf instructions and reaches for tomorrow's delivery list. "Sorted shelf, honest halves, uphill walks," she reads back. "Tomorrow we leave the storeroom and walk the city map." And somewhere in a drawer, a grid is already unfolding.
+
+Post-credit scene: the sign is bolted to the chosen rooftop at dusk, perfectly level, hugely tall, and Maya reads the whole skyline one last time from the crate. "Sorted shelves, honest halves, uphill walks," she recites, and rolls a city map across the counter. "Tomorrow, agent, we walk the blocks instead of climbing them."

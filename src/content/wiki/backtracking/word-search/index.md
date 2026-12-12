@@ -11,9 +11,13 @@ chapter: "8.5"
 
 ### Overview
 
+Cold open, the floor gives way to tiles. Letter by letter the checkerboard floor of the next room spells nothing sensible yet, and Maya's chalk squeaks once, experimentally, on the first tile. "The word is on your chest, the floor is the maze, and every tile you chalk is a corridor you have sworn not to walk twice," she says. "Finish the word, win the room. Rub out wrong and the floor forgets you were ever there." She tosses you the chalk like a relay baton.
+
 Next room in Maya's maze, and the chessboard is swept away. In its place, a floor of letter tiles, the grid you have walked before in [[matrix/number-of-islands]] and [[matrix/flood-fill]], and a target word taped to your chest: `ABCCED`. The game: spell the word by stepping tile to tile, up, down, left, right only, never stepping on the same tile twice within one walk. You may start on any tile, and tiles may be reused across different attempts, just never inside a single spelling. That one "within one walk" clause is the entire reason this room needs an eraser, and Maya has brought chalk.
 
 Walk it the way the game is played. You stand on a tile holding the first letter. Before stepping anywhere, you chalk an `X` over that tile: I was here, this tile is spent for this walk. Then look at the four neighbours. Any neighbour holding the next needed letter gets chalked and stepped on, and the walk goes deeper from there, chalking as it goes. Finish the last letter and the word is spelled, prize found. Run out of matching neighbours and the walk is a dead end, so you step back and rub the chalk off the tile you are leaving, freeing it for the next attempt that starts elsewhere. That chalk is the pencil line from [[backtracking]] and the bag from [[backtracking/choose-explore-un-choose]], except the bag is the floor itself: choosing a tile means overwriting it, un-choosing means restoring the letter underneath.
+
+Chalk dust puffs at your feet. The tile under your shoe holds exactly the letter you need, the next tile holds it too, and somewhere behind you the floor is already forgetting your footsteps in the right order.
 
 ```js
 // word search - chalk the tile, walk to neighbours, restore the letter
@@ -49,3 +53,5 @@ The contrast that makes this room stick is with the walks you already know from 
 Two mistakes break every first attempt at this floor, and both are eraser mistakes. Forget to restore, and tiles stay chalked after their walk dies, so later starting tiles fail for reasons invisible in the code: the floor looks clean in your head and is secretly full of `X`s. Restore the wrong thing, or skip saving the letter before chalking, and the floor itself gets corrupted, letters replaced by `#` permanently. Save the letter, chalk, explore, restore the saved letter. Four beats, no improvisation.
 
 One memory hook carries the room: right letter? Chalk it. Wrong letter, off the floor, or already chalked? Dead end, step back. Neighbours exhausted? Rub the chalk off on your way out. Start on every tile, because the word's first letter is hiding somewhere and the walk that finds it gets to keep its chalk until every spelling is done. If someday the chest card holds fifty words instead of one, this same chalk walk gets a dictionary shortcut in [[trie/word-search-ii]], chasing many words down the same tiles. Tonight, one word, one piece of chalk, and an eraser that earns its keep. Last room of the maze trades tiles for string in [[backtracking/generate-parentheses]].
+
+Post-credit scene: the word completes under your chalk in a corridor of dust, the maze exhales, and Maya points through the final doorway at a box of beads clicking softly in the dawn. "Last room," she says. "String it balanced, agent. No chalk. Just promises and payoffs."

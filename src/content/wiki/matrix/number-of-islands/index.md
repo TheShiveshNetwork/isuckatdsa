@@ -11,7 +11,11 @@ chapter: "11.2"
 
 ### Overview
 
+Cold open, the photograph arrives by courier tube at midnight: a satellite shot of the coastline beyond the city, land in pale green, water in carnival blue, and Maya already circling blocks with her grease pencil like a general. "Safehouses," she says. "Land tiles, agent. Separate landmasses the courier team can actually reach without swimming. Count them, sink each one the moment you land on it, and for heaven's sake, the diagonal landmasses at the corner of the photo are not holding hands just because they look friendly."
+
 The paint bucket is put away, and Maya unrolls a satellite photograph of the coastline outside the city from [[matrix]]. The photo is a grid of `1` for land and `0` for water, and her question is a counter's question: how many separate islands are in this picture? For the photo below the answer is `3`, and the walk that finds it is flood fill with a new job description. The `paint` from [[matrix/flood-fill]] becomes a sinking: every time the survey walk lands on land it has not accounted for, that is a new island, count it, then sink the whole island, every connected land tile, down to water so no later scan can count the same island twice.
+
+The grease pencil lands on the first pale-green block and Maya circles it once, hard, before the sinking begins. Somewhere in the blue, two landmasses are touching at a corner and pretending, very unconvincingly, to be one.
 
 ```
 1 1 0 0        islands: the top-left block of four,
@@ -55,3 +59,5 @@ The double scan is the whole counting logic, and it is worth saying slowly becau
 That census-then-sink rhythm generalises past islands, and recognising its shape is the transferable skill. Connected components problems all wear it: regions of matching cells, groups of connected people, clusters in a grid. Find one unvisited cell that starts a component, flood the whole component marking it done, count or collect it, resume the scan. The flood fill room gave you the marking walk. This room adds the only new idea, that the outer scan plus a counter turns a marking walk into a component census. If a problem asks how many groups, how many regions, how many separate somethings live in a grid, census and sink is the shape, and the diagonal question, streets or corners, is the first thing to settle before writing a line.
 
 Maya rolls the satellite photo closed with `3` islands circled in grease pencil. "The trick was never finding land," she says. "Anybody can find land. The trick was believing the photograph the first time you sink it." Next room keeps the grid and the flood, but lights many fires at once, and asks not how many, but how long, in [[matrix/rotting-oranges]].
+
+Post-credit scene: three safehouses circled, the diagonal loners correctly separated, and Maya wheels in a crate whose smell announces the next briefing before she does. "Compromised fruit next door," she says. "Many sparks this time. Bring the queue."

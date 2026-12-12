@@ -11,9 +11,13 @@ chapter: "9.2"
 
 ### Overview
 
+Cold open, 6:05 a.m. The obvious methods have, charitably, shelved five jars, and the wagon behind you still holds ten thousand. Maya uncaps a marker and draws two nested dolls on the storeroom whiteboard, the recursion dolls from [[recursion]] promoted to management. "We stop shelving the room," she announces. "We halve the room, trust the halves, and snap the halves together. Speed is a splitting problem, agent. Watch."
+
 The obvious sorts from [[sorting/simple-sorts]] just cost Maya an hour on a five-jar shelf. The storeroom wagon, however, holds ten thousand jars, and `n²` stares at that size means the cafe closes for the winter. So she tapes the recursion dolls from [[recursion/divide-and-conquer-mindset]] to the storeroom wall as a reminder: do not shelve the whole room, cut the room in half, shelve each half the same way, and let the halves combine. That one idea, applied two different ways, plus one champion-pile trick borrowed from the future, produces the three sorts every library actually uses. All three run in about `n log n`, the `n` shelf divided by halves about `log n` times. What differs is what you pay for the speed.
 
 Merge sort is the honest splitter. Cut the shelf in half, recursively. Sort the left half, sort the right half, trusting the smaller dolls exactly as the recursion chapter taught. Then merge: two sorted lines, always take the smaller jar at the front of either line, the same zipper move as [[linkedlists/merging-sorted-lists]], until one line runs out and the other's tail goes on whole. The merge step is linear, the splitting is `log n` deep, total `n log n`, guaranteed, every input, no luck involved. The price is shelf space: merging an array needs a temporary shelf of size `n` to hold jars while they transfer, O(n) extra space, though on a linked list the merge only rewires arrows and asks for O(1). Merge sort is also stable, because the merge takes from the left line on ties, so equal jars keep their arrival order. Predictable, stable, space-hungry. That is its whole personality.
+
+Maya draws the split on the whiteboard in two strokes, and the room below the drawing is suddenly, visibly, two smaller rooms wearing one trench coat. The dolls from the recursion shelf are on duty now.
 
 ```js
 // merge sort - split in half, sort halves by trust, zip the lines together
@@ -89,3 +93,5 @@ function heapSort(a) {
 Three rooms, three personalities, one speed limit. Merge sort promises `n log n` always and stability, and bills you O(n) temporary shelf. Quick sort promises nothing in the worst case, O(n²) lurking behind a bad pivot on sorted input, and in exchange asks for almost no extra shelf and is usually the fastest on friendly data. Heap sort promises `n log n` always with O(1) extra space, and gives up stability to pay for it. When an interviewer asks for a sort, they are rarely asking for code. They are asking which personality the problem can afford: guaranteed time, guaranteed space, or guaranteed order of equals. Name the trade out loud and the method picks itself.
 
 Maya steps back from the now-sorted shelf and dusts her hands. "Impressive," she says, "but we compared every jar in the room somehow. What if the labels did the work and nobody compared anything?" That question is the next room, and it cheats beautifully.
+
+Post-credit scene: the shelf stands split, merged, pivoted, and heap-championed into order, and Maya is staring at a row of jar labels with new suspicion. "We won by comparing," she says. "Rematch. This time nobody compares anything."

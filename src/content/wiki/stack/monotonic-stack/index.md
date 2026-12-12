@@ -11,11 +11,15 @@ chapter: "5.2"
 
 ### Overview
 
+Interlude, 9:19 p.m. While the stakeout drags on, Maya starts tidying the washed plates by height, tallest at the bottom, because (she explains, sliding each plate in without looking) a watched kitchen is a calm kitchen, and a calm kitchen is a sorted one. Across the street the newspaper turns a page. You notice she has been sorting for four minutes without once glancing at the window. The surveillance is the sorting. The sorting is the surveillance.
+
 Tickets cleared, Maya moves to the last chore in the kitchen: the plates from dinner are stacked by the sink in the order they arrived, heights all over the place. She wants them in a neat pile, tallest at the bottom, getting shorter toward the top. A pile kept in one order like that, never going up and down, is called monotonic. Ours only ever decreases as it goes up. Monotonic decreasing. Say that like a tidy rule and not a maths word: the pile always slopes down.
 
 Here is why she bothers. A new plate arrives from the dining room claiming a height. If it is taller than the plates on top of our neat pile, those shorter plates are now in the wrong place, so they come off the pile, one by one. Each shorter plate that comes off gets the same piece of news: you waited, and the first thing taller than you has finally arrived, and it is this new plate. Plates taller than the new one stay put, still waiting for someone taller than them.
 
 That is the entire monotonic stack trick, and it answers a question that shows up everywhere: for each thing in a list, what is the next bigger thing after it? The pile holds only things still waiting for their next bigger thing, in decreasing order. When a bigger thing arrives, it walks down the pile popping everything smaller and handing each one its answer. Everything bigger than the newcomer never gets popped by it, so it stays waiting. Every plate is pushed once and popped at most once, so escaping the naive "for each plate, rescan everything after it" double loop is automatic.
+
+A plate taller than the pile-top arrives from the dining room, and Maya lifts the shorter plates off one by one, handing each the same news in the same flat tone: your taller one has arrived. Down the pile the news travels, nobody argues.
 
 ```js
 // next greater element for every position - O(n) time, O(n) space
@@ -43,3 +47,5 @@ Keep three details straight and this pattern will not bite you:
 - Leftovers are not an error. Whatever is still on the pile at the end never met a bigger thing. Their answers were preset before the walk, `-1` here, `0` in the next note, so closing time needs no extra loop.
 
 Maya taps the neat pile. Whenever a question asks for the next greater, next smaller, previous greater, or "how far until something bigger shows up", do not rescan the list for every element. Keep a decreasing pile of the still-waiting ones and let each newcomer answer everyone smaller than itself.
+
+Post-credit scene: the neat pile slopes down to its shortest plate, and Maya taps it the way she taps a map coordinate. "Everything in that pile is still waiting for its taller one," she says. "Bring me the guest book. Some of those waiting plates have been waiting since Tuesday."

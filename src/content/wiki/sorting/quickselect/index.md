@@ -11,9 +11,13 @@ chapter: "9.4"
 
 ### Overview
 
+Cold open, 6:58 a.m., two minutes to the audit. Maya stops shelving mid-reach, turns a jar over in her hand, and says the sentence that ends the chapter: "We do not need the room sorted. We need the third tallest jar, on the display shelf, before that inspector reaches the door." She sets the jar down between you like a challenge coin. "Find one rank, agent. Leave the rest of the room exactly as chaotic as it likes."
+
 Last shelf of the storeroom, and Maya changes the job entirely. The display shelf needs exactly one jar: the third tallest in the delivery. Not a sorted room. Not a ranking of every jar. One jar, third from the top. Sorting all ten thousand jars to find it, with any method from [[sorting/simple-sorts]] through [[sorting/efficient-sorts]], is using a delivery truck to fetch a teaspoon. This room is the truck refused politely: quickselect, which finds the k-th smallest or k-th largest element without sorting everything, and usually in linear time while sorting demands `n log n`.
 
 Quickselect is quick sort's first day on the job, from [[sorting/efficient-sorts]], and it resigns before the hard part. Pick a pivot jar, partition the shelf around it exactly as quick sort does, smaller-or-equal jars left, bigger jars right, pivot swapped into its final seat at position `i`. Here is the whole insight, the sentence this room exists to teach: the pivot's seat number is its rank in the fully sorted shelf, known the moment the partition finishes, before anything else is sorted. If Maya wanted the third tallest jar, she converts the request to sorted terms once, third tallest is position `n - 3` counting from zero in ascending order, equivalently the `(n - k + 1)`-th smallest for a request of k-th largest. If the pivot lands exactly on that seat, done, that jar is the answer, and the two side rooms are still in whatever mess the partition left them. If the seat misses to the left, the wanted jar is only in the right room, so recurse there and abandon the left room unsorted forever. If it misses right, recurse left only. One partition, one room kept, the other room thrown away unexamined. That throwing away is the entire saving.
+
+The pivot jar takes its seat in the middle of the shelf with a click an inspector could hear through the door, and Maya's hand hovers, delighted, over the room she is about to throw away unsorted.
 
 ```js
 // kth smallest, 1-indexed rank - partition, then walk into one room only
@@ -51,3 +55,5 @@ Maya sets the third tallest jar on the display shelf, closes the storeroom door,
 So tomorrow, when a problem arrives as a messy room, do not ask how to sort it yet. Ask what the room can afford and what it actually needs. Nearly sorted already? Insertion. Guaranteed time with memory to spare? Merge. In-place and fast on average? Quick. A heap is already lying around? Heap. Small whole numbers? Count them. Sprinkled sizes? Bucket them. Fixed digits? Radix them, stable, right to left. Only the k-th largest jar required? Partition and walk away. The messy room was never about the jars. It was about naming the trade before touching a shelf.
 
 Maya clicks off the storeroom light. On the door, in fresh chalk under the old sign, she has written the chapter's one line: "Sort the room, or sort out what you actually need." Underneath, smaller: "Binary search tomorrow. The jars finally get looked up instead of moved."
+
+Post-credit scene: the display jar lands third-tallest exactly as ordered, the inspector signs the audit without looking up once, and Maya chalk-writes the storeroom door: "Sort the room, or sort out what you actually need." Underneath, smaller, in the handwriting you have learned to dread and adore: "Tomorrow the shelf opens a guessing game. Codes, agent. Halving codes."

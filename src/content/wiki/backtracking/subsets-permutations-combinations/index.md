@@ -11,11 +11,15 @@ chapter: "8.2"
 
 ### Overview
 
+Cold open, the tasting room. The labyrinth spits you out in front of a counter laid with three ingredients and a card in Maya's handwriting that changes three times depending on how she is feeling about you personally. "Groupings or orderings, agent," the card reads. "Pick wrong and the maze remembers. The traps here are not walls. They are duplicates of yourself, arriving at the same prize by the same corridor twice." She taps the counter. "Today we learn to tell a box from a line."
+
 Same paper maze from [[backtracking]], same hat-on-hat-off dance from [[backtracking/choose-explore-un-choose]], and now Maya hands you three party invitations in a row. This is the page people mix up most, so we will make it impossible to mix up: same friends `A, B, C`, three different rules, three different dances that differ by almost nothing. The differences are tiny. They are also the entire exam.
 
 First invitation, the tasting box. Maya packs a box from today's ingredients, any group at all, even empty, even everything. Order inside the box does not matter, because a tasting box with `A` then `B` tastes the same as `B` then `A`. For `[A, B, C]` the boxes are `[]`, `[A]`, `[B]`, `[C]`, `[A,B]`, `[A,C]`, `[B,C]`, `[A,B,C]`: `2^n` boxes for `n` ingredients. These are subsets.
 
 Walk the ingredients once, left to right, with a `start` pointer marking the first ingredient you have not decided about yet. At each junction you may take any ingredient from `start` onward into the bag, then explore from just after it, `i + 1`. Forward only, never backwards, so the same box can never be packed twice in two orders. And because any size box is a valid answer, including empty, you copy the bag into the answers at every junction, not only at the leaves. Every hallway in this room is a prize.
+
+Maya watches your hand hover over the first ingredient the way a dealer watches a first card. Somewhere behind the tasting counter, copies of yourself are already packing the same box twice, and she is letting them, so you can feel the smell of it.
 
 ```js
 // subsets - any group, forward only, save at every junction
@@ -92,3 +96,5 @@ Now pin the three invitations to the wall so they never blur again:
 - **Photo line, permutations:** who stands next, loop over everyone, `used` notebook decides, save only at full length. Order is the whole point.
 
 Next time a problem says generate all, ask Maya's three questions before writing code: is order a different answer here, is there an exact size, and does every halfway bag count or only complete ones? Answer those, and the dance from [[backtracking/choose-explore-un-choose]] picks its own costume.
+
+Post-credit scene: the tasting boxes are stacked, the van seats filled, the photo line developed, and Maya is carrying your three answers to the till like trophies. "Groups, sizes, orderings," she recites. "Now the till gets a question about your tray that has ruined better agents than you."

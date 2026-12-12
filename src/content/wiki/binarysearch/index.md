@@ -11,11 +11,15 @@ chapter: "10"
 
 ### Overview
 
+Cold open, the guessing game, played properly this time. Maya has chalked a number between `1` and `100` on the storeroom blackboard, turned her back to the room with theatrical integrity, and announced the stakes: crack it in seven guesses or buy croissants for the entire audit team. The sorted jar shelf from [[sorting]] stands along the wall behind her, seven jars in perfect rising order, and she taps it once. "Yesterday we shelved these. Today they confess. Middle jar first, agent, and may your halves be ever in your favour."
+
 "Binary search tomorrow. The jars finally get looked up instead of moved," Maya wrote on the storeroom door in [[sorting]], and tomorrow morning the shelf along the cafe back wall tells the story: seven jars, heights sorted smallest to tallest after yesterday's shelving marathon, `2, 5, 8, 11, 14, 17, 20`. A customer points at the tallest jar and announces the game every kid in the cafe already knows by heart. "I am thinking of a height between `1` and `100`. Guess it, high or low, in as few tries as you can."
 
 You have played this game before, in [[foundations/complexity]], where guessing a number from `1` to `100` by halves was your first O(log n). Binary search is that game played on a sorted shelf. You never start at the leftmost jar and walk right, that is the linear scan from [[foundations/core-patterns]] and it wastes the one gift yesterday's sorting bought you: because the shelf is sorted, the middle jar's height tells you which half of the shelf can possibly contain the target. Taller than the middle? Everything left of the middle is even smaller, impossible, throw that whole half away. Shorter than the middle? Throw the right half away. Half the shelf, gone, per guess. Seven guesses become three, a million jars become about twenty guesses, and the room shrinks by half no matter what, because sorted order means one comparison condemns half the world.
 
 Keep one promise in your head while the room shrinks, the invariant from [[foundations/core-patterns]] wearing a shelf label: the target, if it exists anywhere, is inside the current room. Write the room as two pointers, `lo` and `hi`, the leftmost and rightmost slots still in play. Every guess keeps the promise true for the smaller room you keep. When the room empties, `lo` passes `hi`, and the promise says the target was never on this shelf at all. That little promise is worth more than the code, because every variant in this chapter, boundaries, answers, spliced shelves, peaks, is a different flavour of the same shrinking room.
+
+Maya's chalk squeaks at the middle jar, and the whole sorted shelf seems to lean in, as if seven jars were holding their breath between two fences.
 
 ```js
 // the guessing game on a sorted shelf - O(log n) comparisons, O(1) extra space
@@ -47,3 +51,5 @@ Everything tonight requires the shelf, or something acting like a shelf, to be s
 - [[binarysearch/find-peak-element]] - no target at all, just walk the skyline uphill and let the slope point at a peak
 
 So the game for the day is this. Keep sorted order sacred, shrink the room by half with every guess, and never let the room forget its promise. Maya chalks the shelf boundaries onto the wall. "First guess is free," she says. "After that, the shelf gets smaller every time. That is the whole trick, and it is a very good trick."
+
+Post-credit scene: the number falls in three guesses, croissants stay in Maya's pocket, and she is already chalking the shelf's new complication, duplicate twins, onto the board. "Doubles tomorrow," she says. "Same shelf. Worse manners."

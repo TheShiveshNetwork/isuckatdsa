@@ -11,6 +11,8 @@ chapter: "8"
 
 ### Overview
 
+Cold open, the morning after the dolls. Maya has unrolled something enormous from a bakery delivery roll: a paper labyrinth the length of the back room, corridors inked wall to wall, and she is taping it up with the focus of a woman defusing something she personally assembled. "Final exam," she announces. "Escape room rules. One pencil, one eraser, one route to the prize in the middle. Dead ends are not failures. Dead ends are information, provided you erase them before lunch." She hands you the pencil with the ceremony of a fencing master offering a foil. "Draw boldly, agent. Erase without fear."
+
 The doll shelf is closed, the chalkboard joke is still up, and Maya is bored. So she announces game night at the cafe: a giant paper maze pinned to the back wall, six challenge rooms inside it, and a prize for whoever reaches the centre. You get exactly two tools. A pencil, to draw your path on the maze. An eraser, to rub a wrong turn away. That maze is this entire chapter, and the pencil and eraser are not decoration. They are the algorithm.
 
 Walk in, choose the left corridor, draw a pencil line so you remember you took it. Another junction, choose the middle, draw again. Then a dead end, a wall, no prize. Most people would cry here. You do not. You erase the last pencil line, step back one junction, and try the next corridor. Draw, walk, erase, try again. That erase-and-retry step is literally what backtracking means, and every note in this chapter is the same maze with a different rule for what counts as a dead end.
@@ -37,3 +39,5 @@ Tonight's rooms, in order:
 - [[backtracking/generate-parentheses]] - the bracelet craft table, building every balanced string
 
 Draw with the pencil. Erase without fear. The maze looks infinite from the entrance, but every dead end you erase is a hallway nobody has to walk twice.
+
+Post-credit scene: your pencil line snakes through nine corridors, erases four dead ends, and stops one junction short of the prize room, where Maya is waiting with the next drill already unrolled. "Costume trunk," she says, cracking it open like a lid on the exam itself. "Disguises first. Then we talk about boxes and lines."

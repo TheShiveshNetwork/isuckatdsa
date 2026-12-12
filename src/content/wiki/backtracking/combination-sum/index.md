@@ -11,11 +11,15 @@ chapter: "8.3"
 
 ### Overview
 
+Cold open, snack counter, second shift of the exam. A brass till dings somewhere above the maze like a starting pistol, and Maya's voice, amused and entirely too awake: "Exact change, agent. Seven rupees, plates on the shelf, and the eternal question of the till: may a plate be used twice, or does the till eat it?" She slides the tray across the counter with two fingers, like evidence.
+
 Third room of the paper maze from [[backtracking]], and the costume trunk is gone. In its place, a snack counter. On the shelf sit plates priced `2, 3, 6, 7`, and above the counter a display reads today's target: `7`. Maya's challenge, exactly as the snack shop always asks it: make exactly `7` using those plates. The bag from [[backtracking/choose-explore-un-choose]] is now a tray, the dance is unchanged, but the tray also carries a running total, and the display is watching it. Order still does not matter, `[2, 2, 3]` and `[3, 2, 2]` are the same pile of snacks, so the walk stays forward-only like the tasting box in [[backtracking/subsets-permutations-combinations]], or Maya will make you count the same purchase twice and charge you for both.
 
 The whole problem then squeezes into one question, the one-character difference this room exists to teach: after you use a plate, may you use that same plate again? Two versions of the challenge hang side by side on the counter, and they differ by a single step in the recursive call.
 
 Version one, reusable plates. Each price shelf holds unlimited plates, so after choosing plate `i` you explore again from `i`, staying on the same shelf. Target `7` from `[2, 3, 6, 7]` gives exactly two trays: `[2, 2, 3]` and `[7]`. Notice `[2, 2, 3]` uses the `2` plate twice, which the staying-at-`i` call is precisely what allows.
+
+The till display ticks with every plate you set down. Maya's finger drums once against the counter, polite as a countdown, and the sorted price tags grin in ascending order like they know something.
 
 ```js
 // combination sum I - reuse allowed, stay at the same plate
@@ -79,3 +83,5 @@ Pin the counter rules to the wall:
 - Positive prices and a sorted shelf? Overshoot means `break`, not `continue`, because later choices only cost more.
 
 Same pencil and eraser from [[backtracking]], same tray bag, one running total added. Next room trades the counter for a chessboard, and the neighbours get considerably angrier in [[backtracking/n-queens]].
+
+Post-credit scene: the till rings exact, the tray comes back empty, and Maya sweeps the price plates aside to reveal a chessboard underneath, eight queens standing in a row like a jury. "Counters are kind," she says. "Queens glare."

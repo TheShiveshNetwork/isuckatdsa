@@ -11,11 +11,15 @@ chapter: "5.5"
 
 ### Overview
 
+Final scene, 10:32 p.m. The dinner service is over, the stakeout has folded, and Maya is doing the last chore with the energy of someone burning a very specific bridge: saucers, and a question that has followed you all night indoors. "Smallest plate in the pile. Right now. Again right now. And again after that one leaves." She is smiling in the way that means the test has already begun and you are, as usual, the only one who did not get the memo. Welcome to the lightest-plate problem, agent. Try to keep up.
+
 Last job of the night. The last pile of plates by the sink is not dinner plates, it is saucers, and Maya has a problem that has nothing to do with washing. While the cafe is open she needs to know, at any second, the smallest number on the pile, and plates keep arriving and leaving while she asks.
 
 Scanning the whole pile for the smallest plate every time somebody asks works, until it does not. Say the pile from bottom to top is `-2, 0, -3`. The smallest is `-3`, sitting on top, easy tonight but not every night. The moment that `-3` plate is taken away, Maya asks again, and now the answer is `-2`, buried at the bottom, and finding it means looking through the whole pile. Rescanning on every question works, but it gets slower with every plate on the pile, and it is exactly the habit this chapter exists to break. The pile rule from [[stack]] says you may only touch the top plate, so a scan that digs for the minimum is not even playing with our plates.
 
 The fix is to never let the answer get buried. Every plate carries a sticky note, stuck on when the plate goes on the pile. The note says: the smallest plate in the pile from the bottom up to and including me. The bottom plate's note is its own value. Each new plate asks the current top plate for its note, takes the smaller of itself and that note, and writes that down as its own note. Then the answer to "what is the smallest right now" is always the note on the top plate, readable in O(1), no digging.
+
+Maya writes the smallest number so far on a sticky note and presses it to the bottom saucer, then the next, and the next, each note smaller or equal to the one below. "There," she says. "Now ask me anything. The pile already knows."
 
 ```js
 // each plate remembers the minimum from the bottom up to itself - all ops O(1)
@@ -61,3 +65,5 @@ Maya flicks the kitchen light. The whole night was one pile wearing different ap
 So tomorrow, when a problem hands you nested pairs, a next bigger thing, a distance to a warmer day, a width between shorter neighbours, or a minimum that must survive pops, you will not reach for a fresh idea. You will reach for the sink pile. Push, pop, peek at the top, and ask what the top plate already knows.
 
 Maya locks the door, hands you the last warm saucer as your tip, and says the cafe opens again tomorrow. The pile will be waiting by the sink. It always is.
+
+Post-credit scene: the light clicks off over the sink, and in the dark Maya's voice, amused: "You kept the lightest plate known at all times, cleared a spindle in reverse order, sorted a waiting pile, read a skyline, and did not once reach under a pile. Tomorrow the cafe opens at dawn, there will be a line at the door, and the line, agent, plays by opposite rules."

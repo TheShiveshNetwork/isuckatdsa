@@ -11,6 +11,8 @@ chapter: "6"
 
 ### Overview
 
+Cold open, 7:58 a.m. The cafe shutter rattles up on a film premiere morning, because the cinema across the street opens its doors at eight and Maya, who has never missed a premiere in her life, has positioned the cafe queue exactly where the ticket line bends past her window. "Contact arrives in the line," she tells you, straightening cups with unnecessary violence. "First face in is the one we serve first. Nobody cuts. Nobody jumps. And the newest arrival at the back waits her turn like everyone else." The line shuffles forward one person. The opposite of last night is about to open for business.
+
 Last night you washed plates in [[stack]], where the last plate on the pile was the first one off. This morning the cafe opens, and there is a line at the door. That line is this whole chapter, and it runs on the opposite rule: the first person to arrive is the first person served. First in, first out. FIFO, the mirror image of the pile.
 
 A queue is a line with exactly two working ends. New people join at the back. The person at the front is served next and leaves. Nobody cuts in the middle, nobody serves the newest arrival first, however loudly they wave. That strict fairness is the entire data structure:
@@ -33,3 +35,5 @@ Here is today's order of service:
 - [[queue/sliding-window-maximum]] - the camera frame from [[arrays/sliding-window]] returns, and the candidates line tracks the biggest value inside it as it slides
 
 Last night belonged to the pile, where the newest thing shouted first. Today belongs to the line, where patience is the whole design. Doors open. First customer, step up.
+
+Post-credit scene: the premiere crowd thins at last, leaving the contact's empty coffee cup and a folded note under the saucer. Maya reads it once, twice, and allows herself one small smile. "Two piles in the kitchen could fake this whole line," she says, to nobody in particular, which is how you know it is an order.

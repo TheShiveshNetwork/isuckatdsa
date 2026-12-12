@@ -11,11 +11,13 @@ chapter: "4.1"
 
 ### Overview
 
-You met this idea before as a traffic cone in [[foundations/core-patterns]], under sentinel values. Here it becomes a real move you will use again and again: put a dummy node in front of `head`.
+Under the first clue card, taped face-down to the cafe table like a dead-drop marker, sits a second card Maya clearly never intended you to read. Its clue column is blank. Its arrow is the only thing on it, and it points straight at the real first card. A dummy node, in handler language: a fake entry placed in front of the real safehouse address so that every card on the trail, including the first real one, has a card before it. You met this decoy once as a traffic cone in [[foundations/core-patterns]], under sentinel values. Here it becomes tradecraft, and it deletes an entire class of doorstep emergencies.
 
 The problem it solves is the first node. Say you want to remove a node from the middle of the list. You stand on the node before it and change one arrow to skip over it. Easy. But if the node to remove is the first one, there is no node before it. `head` itself has to change, and suddenly your normal code needs a separate `if` just for that case. The same annoyance shows up when you insert at the front, or build a new list node by node and the first node you attach has nothing before it. In [[hashing/lru-cache]] you already saw dummy nodes at both ends of a line for exactly this reason.
 
 A dummy node fixes it by making the first real node feel like any other node. The dummy is a node that is not part of your list. Its value is never used. Its only job is that its `next` points to `head`, so there is always a node before the first real one.
+
+Watch the decoy work the doorstep problem before the code: the first real card is simply the card after the fake one, and removing it is the same arrow-skip as removing any card in the middle of the trail.
 
 ```js
 // remove the first node whose val == target - O(n) time, O(1) extra space
@@ -42,3 +44,5 @@ Three things to keep straight:
 - The same dummy works for an empty list. If `head` is `null`, then `dummy.next` is `null`, and the code above does nothing and returns `null`.
 
 Whenever a problem changes the head, inserts at the front, or builds a new list arrow by arrow, start with a dummy. It is one extra node, and it deletes a whole branch of `if` statements.
+
+Post-credit scene: the decoy card works so well Maya tapes a second one to your own notebook, just in case. *Every first step in this job gets a fake front,* the margin note says. *Next station: two agents, one courier, no hiding.*

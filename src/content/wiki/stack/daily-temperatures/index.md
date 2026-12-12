@@ -11,9 +11,13 @@ chapter: "5.3"
 
 ### Overview
 
+Interlude, 9:41 p.m. The grey-coated man finally orders a coffee, which Maya later describes as "the most suspicious beverage in recorded history," and while your hands are in the sink she slides the cafe guest book across the counter. Regulars have been logging the day's temperature between orders for a month. "Every waiting plate on that pile is a day in this book," she says. "Somebody warmer always shows up eventually. Your job is to say how long each cold day waited." She says it like a debrief. It is a debrief.
+
 The plates are stacked neat, tickets are cleared, and Maya brings out the cafe guest book. Regulars have been scribbling the day's temperature in it between coffee orders: `73, 74, 75, 71, 69, 72, 76, 73`. One regular, forever optimistic, asks Maya the only question that matters in this book: for my day, how many days do I wait until it is warmer than my day?
 
 That is the decreasing pile from [[stack/monotonic-stack]] wearing a sweater. Each day written in the book waits on the pile until the first warmer day arrives to answer it. The only change from the last note is the answer being stored: not the warmer value, but the distance to it, today minus the waiting day's position. Warmer means strictly warmer, so an equal day does not end the wait. A day that never sees a warmer day keeps the preset answer `0`, which here means "no warmer day coming", not "wait zero days". It is worth saying out loud, because `0` doing double duty as both a real distance and the not-found marker is exactly how people misread this answer.
+
+The guest book turns a page with a sigh of steam and the smell of old coffee. Somewhere in those scribbled temperatures, a warm day is about to walk in and clear four cold days off the pile in a single visit, and Maya is enjoying this far too much.
 
 ```js
 // days still waiting on the pile until a strictly warmer day - O(n) time, O(n) space
@@ -42,3 +46,5 @@ More cousins queue up behind this one in the guest book:
 - How many days until a colder day, or a price until it drops below a level: same waiting pile, just flip which arrival ends the wait.
 
 Whenever a day or a price is waiting for the first bigger or smaller thing after it, and the answer is a distance, keep the waiting positions on the pile and let the arrival that ends the wait subtract its own position.
+
+Post-credit scene: the guest book closes on the warmest day in a month, a day that waited for nobody and outlasted everyone. Maya looks out at the skyline across the street, where the buildings are about to become a geometry problem, and grins like the night is not nearly over.

@@ -11,9 +11,13 @@ chapter: "11.4"
 
 ### Overview
 
+Cold open, dawn, map room emptying. The stakeout is over, the safehouses are counted, the crate is quarantined, and Maya has spread the city map flat one final time with a new glint: she does not want to walk it anymore. She wants to redraw it. "Route first," she says, tapping the border blocks. "Then we rotate the whole surveillance picture a quarter turn without printing a second map. Then we zero out every row and column the compromised blocks ever touched." She caps the marker. "Three redrawings, agent. The map forgives nothing out of order."
+
 Last room of the map tour from [[matrix]], and Maya finally puts the walking shoes away. No region to paint, no islands to count, no rot to time. Tonight the map itself gets redrawn three times, and each redrawing is a classic interview room because the grid stops being a place you walk and becomes a picture you rearrange. Three transformations, three hooks, all of them safe to do in place on the original map if you respect the order of moves. The order is the whole craft in this room, as it was with the chalk in [[backtracking/word-search]]: touch cells in an order that never destroys information you still need.
 
 First redrawing, the spiral route. Maya's delivery van must visit every block on the map exactly once, driving around the outside ring first, then spiralling inward, like peeling an onion from the outside in. For the map `1,2,3 / 4,5,6 / 7,8,9` the route reads `1, 2, 3, 6, 9, 8, 7, 4, 5`. The walk keeps four walls, `topRow`, `bottomRow`, `leftCol`, `rightCol`, the edges of the road still undriven. Drive the top wall left to right, then step `topRow` down, that wall is done. Drive the right wall top to bottom, step `rightCol` left. Drive the bottom wall right to left, step `bottomRow` up. Drive the left wall bottom to top, step `leftCol` right. Repeat while the walls have not crossed. The two guards before the bottom and left drives are the whole subtlety: when the remaining road collapses to a single row or a single column, driving all four walls blindly visits the final cells twice. Check, before the bottom wall, that a bottom row still exists below the top, and before the left wall, that a left column still exists right of the right edge. Four walls, two guards, one ring peeled per lap.
+
+Maya's marker hovers over the border blocks, then over the diagonal, then over the first row, which she is about to promote to notice board duty without asking its permission.
 
 ```js
 // spiral order - drive four walls inward, guard the collapsing final ring
@@ -94,3 +98,5 @@ Maya rolls the city map up for the last time tonight, grease-pencil flags and al
 So tomorrow, when a grid problem arrives, ask the map questions in order. What are the streets, four or eight neighbours? Permanent marks or temporary chalk? One spark, many sparks, or a census? And is the map being walked, timed, counted, or redrawn? Answer those four and the room you are in names itself. The map was never the hard part. The walking rules always were.
 
 Maya taps the rolled map against the counter. "Maps tomorrow stay in the cafe," she says, "because tomorrow we are doing calendars. Overlapping events, shared rooms, the whole street arguing about Tuesday." Underneath, in her smallest chalk: "Intervals. Bring the map. We will need the borders."
+
+Post-credit scene: the redrawn map goes back on the wall spiral-route complete, quarter-turned, zero-crossed, and Maya is pinning a blank calendar beside it with three names already written at the top. "Dev, Kabir, Sana," she reads, "have discovered the function room. Tomorrow, agent, we tame the calendar."

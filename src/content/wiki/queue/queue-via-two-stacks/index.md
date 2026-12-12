@@ -11,11 +11,15 @@ chapter: "6.1"
 
 ### Overview
 
+Cold open, second coffee. The premiere line is forty-deep and moving, and Maya has just realised, with the serenity of a woman watching her own plan detonate, that every tray in her kitchen is a plate pile. Piles serve the newest customer first. The contact is eleventh in line. "We cannot rebuild the counter," she says, already stacking trays. "So the counter gets two piles, a pour, and exactly one chance to get it right."
+
 The morning line from [[queue]] is already at the door, and Maya has a kitchen problem: every tray she owns is a plate pile. Piles serve the newest customer first, the exact opposite of the line she needs. So she does the only trick the kitchen allows. She keeps two piles, and pours one into the other whenever the serving pile runs dry.
 
 Here is the setup. New arrivals go onto the inbox pile, one plate at a time, so the newest arrival sits on top, exactly like [[stack]]. Plates leaving the cafe must come off a serving pile, the outbox. But the outbox starts empty, and a pile that receives plates one by one can only ever serve the newest first. The magic move fixes that: when the outbox is empty and somebody at the counter needs serving, Maya pours the whole inbox pile into the outbox, plate by plate. Pouring a pile onto another pile reverses it. The plate poured first, the newest arrival, lands at the bottom of the outbox. The plate poured last, the first arrival of all, lands on top, ready to be served first. Do not take that on faith, watch the plates.
 
 Walk three tickets through the kitchen. Customers `1`, `2`, `3` arrive, inbox pile bottom-to-top is `1, 2, 3`, with `3` on top. Counter calls for the front of the line, customer `1`, but the outbox is empty, so Maya pours: `3` goes over first, then `2`, then `1` lands on top of the outbox. Outbox bottom-to-top is now `3, 2, 1`. Pop `1`, served, correct first customer. Pop `2`, correct second. Customer `4` arrives meanwhile, onto the empty inbox. Outbox still has `3`, so serving continues from the outbox, `3` goes next, no pouring needed. Only when the outbox is finally empty does the lone `4` get poured over and served. Order served: `1, 2, 3, 4`. A line, built from nothing but piles.
+
+Maya lifts the inbox pile with both hands, the way you lift a tray of evidence you are about to pour into a different box. Somewhere in the line, the eleventh face is watching her do the maths.
 
 ```js
 // a fair line from two plate piles - amortized O(1) per operation
@@ -51,3 +55,5 @@ Two rules keep the line honest:
 - `peek` pours too, and pops nothing. Looking at the front of the line still needs the oldest arrival on top of the outbox, so it triggers the same pour, then reads the top plate without removing it.
 
 Whenever a problem hands you only stack operations, or asks you to build one structure out of the opposite one, remember the two-pile pour. A stack reversed is another stack facing the other way, and two reversals make a line.
+
+Post-credit scene: the line clears in perfect order, contact served eleventh exactly on schedule, and the empty outbox pile sits on the counter like a magician's innocent hat. In the afternoon, Maya starts rebuilding the line for a different kind of surveillance entirely.

@@ -11,9 +11,13 @@ chapter: "9.1"
 
 ### Overview
 
+Cold open, 5:41 a.m. Maya prods the nearest jar with one gloved finger and it rocks, label-less, smug. "First principles," she says, in the tone of a woman about to make a trainee earn lunch. "Before the clever room, the obvious room. Three ways a human being sorts jars by hand, three promises, and every single one of them will insult your patience by breakfast. Watch the promises, not the jars."
+
 The delivery jars from [[sorting]] are on the storeroom floor in glorious disorder: heights `5, 1, 4, 2, 8`. Before any clever method, Maya makes you earn it with the three obvious ones, the sorts you invent yourself the first time someone hands you a messy shelf. All three are O(n²) in the worst case, because all three are built from staring at pairs and positions one at a time. What separates them is the promise each one keeps after every pass, the pinky promise or invariant from [[foundations/core-patterns]]. Learn the promise and the code is just the promise, repeated.
 
 Bubble sort lets the biggest jar float to the end. Walk the shelf comparing neighbours. Whenever a taller jar stands left of a shorter one, swap them, small jar-steps left, and the tallest jar in the unsorted region keeps swapping right until it bubbles all the way to the end of the pass. That pass guarantees one thing: the last slot now holds the tallest remaining jar, in its final place forever. Shrink the shelf by one from the right and repeat. The picture is a spirit level in a fizzy drink, the biggest bubble always finds the top. One upgrade worth the two lines it costs: if a whole pass makes no swaps, the shelf was already sorted, stop early. Sorted input then costs O(n), not O(n²).
+
+The first jar resists, rolls half a turn, and then goes where the promise says it goes. Maya watches your hands the way coaches watch footwork: the promise is the footwork, the jars are just where the feet land.
 
 ```js
 // bubble sort - neighbours swap, biggest bubbles to the end each pass
@@ -64,3 +68,5 @@ function insertionSort(a) {
 ```
 
 Three promises, one shelf, and a cheat sheet worth pinning inside the storeroom door. Bubble sort promises the suffix is finished, biggest first from the right, and stops early on sorted input, O(n) best case. Selection sort promises the prefix is finished, smallest first from the left, always O(n²) comparisons but at most `n - 1` swaps, and it is the unstable one of the three. Insertion sort promises the prefix is sorted after every jar, runs O(n) on nearly sorted input and O(n²) on reversed input, and is the one real-world libraries actually reach for on small runs. All three are staring at roughly `n²` pairs on a bad day, which on a delivery of ten thousand jars means a hundred million stares. Maya looks at the shelf, looks at the clock, and reaches for the room next door, where the dolls from [[recursion/divide-and-conquer-mindset]] finally get put to work.
+
+Post-credit scene: five jars stand sorted, the wagon still groans with ten thousand, and Maya is already reaching for the recursion dolls taped to the wall. "Promises kept," she says. "Now we stop promising and start dividing."

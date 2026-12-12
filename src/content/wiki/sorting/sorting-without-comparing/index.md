@@ -11,9 +11,13 @@ chapter: "9.3"
 
 ### Overview
 
+Cold open, 6:30 a.m. The efficient room has shelved three hundred jars and Maya is staring at them with the expression of a woman who has just caught the Baron cheating. "We compared every jar somehow," she says. "What if the labels did the work? What if nobody in this room ever has to ask which jar is taller?" She sweeps a row of pigeonholes clean with one forearm. "Refuse the comparison, agent. Make the sizes confess."
+
 Maya's question from [[sorting/efficient-sorts]] hangs over the storeroom: what if nobody compared any jars at all? This room is where the comparisons stop. No jar is ever asked whether it is bigger than another jar. Instead, the jars' own sizes do the shelving, through tallies, pigeonholes, and digits. The catch, stated up front so nobody feels cheated later: these sorts beat the `n log n` comparison limit only by leaning on structure the input promises you. Small whole-number heights. Sizes spread evenly over a range. Fixed-width numbers with sortable digits. No promise, no cheat, back to comparing in the other rooms.
 
 Counting sort is the tally sheet from [[hashing/frequency-map]] wearing a storeroom apron. The jars' heights are whole centimetres in a small known range, say `0` to `k`. Maya walks the delivery once and makes a tick mark for every jar in a row of pigeonholes, one pigeonhole per possible height: three `2`s, five `5`s, and so on. Then she shelves by pigeonhole, lowest first, putting exactly that many jars of each height onto the shelf. Nobody compared two jars. The range did all the work. Cost is honest on both sides: walking the jars is O(n), but the pigeonhole row itself is O(k) space and O(k) scanning even if the delivery is tiny and the range enormous, so counting sort is a bargain only when `k` is not wildly bigger than `n`. Negative heights break the direct version, heights are centimetres so Maya does not care, but in general you shift every value up by the minimum first, which needs to know the minimum, a tally range no longer starting at zero. For plain numbers equal jars are indistinguishable on the shelf, so stability is a non-question here; shelving records with labels needs the slightly fancier stable placement, same pigeonholes, written in delivery order, which is exactly the engine the third method in this room runs on.
+
+A jar drops into its pigeonhole with a soft wooden tick, nobody having asked it anything at all, and Maya nods like a poker player watching a tell she did not have to buy.
 
 ```js
 // counting sort - tally each value in its pigeonhole, then shelve by tally
@@ -79,3 +83,5 @@ function radixSort(a) {
 ```
 
 Three cheats, three price tags. Counting sort trades comparisons for a tally row sized by the value range, glorious when heights are small whole numbers, impossible when the range dwarfs the delivery. Bucket sort trades them for a bet on even spread, linear when the bet wins, ordinary when it loses. Radix sort trades them for digit passes, one stable counting sort per digit, unbeatable for fixed-width numbers and the reason the tie-breaking stability rule above is worth memorising word for word. Maya sweeps the last pigeonhole clean. Some rooms, she notes, are won not by working faster but by refusing to do the work in the first place. Which raises the question hanging over the whole storeroom: if sorting every jar is the expensive part, what if Maya only needs one specific jar?
+
+Post-credit scene: the pigeonholes empty in perfect order, the digits settle right-to-left like a combination lock opening, and Maya glances at the clock with two minutes left and a wicked idea. "One jar only," she says. "Third tallest. Clock's running."

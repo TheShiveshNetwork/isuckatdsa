@@ -11,9 +11,13 @@ chapter: "7.4"
 
 ### Overview
 
+Cold open, 11:58 p.m. The tin is open, the dolls are ranked by size along the counter like a firing squad of grandmothers, and Maya is dealing them into piles the way a croupier deals cards at the end of a long night. "Four shapes left to learn," she says, dealing doll after doll into the lamplight. "A chain. A pile that wakes in reverse. Twins. And branches that multiply faster than Kabir's meetings." She deals the first doll toward you. "Greatest hits. Try not to be repeated by the Fibonacci one. Everyone is, the first time."
+
 Closing time again at Maya's cafe, and the doll shelf from [[recursion]] becomes a cabinet of greatest hits. Every classic below is the same dolls from the last three notes, branching in a different shape. Learn to name the shape and the code is a formality: a chain peels one smaller doll at a time, a splitting doll opens two disjoint halves, a choice doll opens one branch per decision you could make. Factorial is the chain you already climbed in [[recursion/call-stack-visualization]], `4` asking `3` asking `2` asking `1`, so it gets one line here. The other three earn their shelf space the hard way, each by breaking a different naive hope.
 
 Fibonacci first, the cautionary tale. The answer for `n` is the answers for `n - 1` and `n - 2` added, with `0` and `1` as smallest dolls. It looks like divide and conquer from [[recursion/divide-and-conquer-mindset]], two half dolls and one addition. It is not, because the halves overlap: `fib(3)` lives inside both `fib(4)` and `fib(5)`, and naive code reopens it, reopens its children, reopens their children. Computing the tiny `fib(5)`, whose answer is just `5`, takes `15` calls. `fib(6)` takes `25`. The calls roughly multiply as `n` grows by one each step, because almost every doll gets opened again and again instead of read once. Maya's fix, saved for [[dp]], is a notebook: write each doll's answer on its belly the first time, and read the notebook instead of reopening. Same recursion, lifted from explosion to a straight line.
+
+The dealt dolls fan out across the counter: a chain, a pair of twins, a box of branchings. Maya spins the Fibonacci doll between her fingers like a coin she has already decided is rigged.
 
 ```js
 // fib(5) == 5, computed the expensive way - correct answers, wasteful shelf
@@ -76,3 +80,5 @@ Maya shuts the doll shelf and glances at the chalkboard joke from [[recursion]].
 That is the whole night. Chains peel one layer and trust the doll inside. Piles of waiting frames open in one order and close in reverse. Splitting dolls halve the problem and glue halves back together. Choice dolls branch at every decision and undo on the way out. Four shapes, one shelf, and every recursive problem you meet later, from walking a family tree in [[trees]] to exploring a maze in [[backtracking]], is one of those shapes wearing a new costume.
 
 Maya wipes her hands, looks at the tiny solid doll in the centre of the set, the one with nothing inside, and grins. "People fear this chapter because the joke on the board sounds deep. It is not deep. It is nested. There is a difference, and now you have opened enough dolls to know it."
+
+Post-credit scene: Maya wipes the chalkboard recursion joke at last, writes "Nested, not deep" beneath it, and locks the cafe on the dolls. "Tomorrow the maze gets an eraser," she says, and somewhere in the dark storeroom a paper labyrinth is already being unrolled for the final exam.
