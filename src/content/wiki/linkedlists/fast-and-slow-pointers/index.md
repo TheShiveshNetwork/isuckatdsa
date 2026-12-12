@@ -23,26 +23,26 @@ Second, is there a loop? A list can have a node whose `next` eventually points b
 // slow moves 1 step, fast moves 2 steps, every round
 
 function findMiddle(head) {
-  if (head == null) return null
-  slow = head
-  fast = head
+  if (head == null) return null;
+  slow = head;
+  fast = head;
   while (fast.next != null && fast.next.next != null) {
     // check both steps exist before fast jumps, or fast becomes null mid-jump
-    slow = slow.next
-    fast = fast.next.next
+    slow = slow.next;
+    fast = fast.next.next;
   }
-  return slow // middle node for odd length, first middle for even length
+  return slow; // middle node for odd length, first middle for even length
 }
 
 function hasCycle(head) {
-  slow = head
-  fast = head
+  slow = head;
+  fast = head;
   while (fast != null && fast.next != null) {
-    slow = slow.next
-    fast = fast.next.next
-    if (slow == fast) return true // fast closed the gap, so there is a loop
+    slow = slow.next;
+    fast = fast.next.next;
+    if (slow == fast) return true; // fast closed the gap, so there is a loop
   }
-  return false // fast reached the end, so no loop
+  return false; // fast reached the end, so no loop
 }
 ```
 

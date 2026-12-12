@@ -18,24 +18,24 @@ The rule is simple because both inputs are sorted. At any moment, the smallest n
 ```js
 // merge two sorted lists by relinking nodes - O(n + m) time, O(1) extra space
 function mergeTwo(a, b) {
-  dummy = { val: 0, next: null } // fake start, so the first attach needs no special case
-  tail = dummy // last node of the result so far
+  dummy = { val: 0, next: null }; // fake start, so the first attach needs no special case
+  tail = dummy; // last node of the result so far
   while (a != null && b != null) {
     if (a.val <= b.val) {
-      tail.next = a // a's head is next in order
-      a = a.next // advance a before tail moves on
+      tail.next = a; // a's head is next in order
+      a = a.next; // advance a before tail moves on
     } else {
-      tail.next = b // b's head is next in order
-      b = b.next
+      tail.next = b; // b's head is next in order
+      b = b.next;
     }
-    tail = tail.next // the node just attached is now the end
+    tail = tail.next; // the node just attached is now the end
   }
   if (a != null) {
-    tail.next = a // one list left: attach its remaining chain as-is
+    tail.next = a; // one list left: attach its remaining chain as-is
   } else {
-    tail.next = b
+    tail.next = b;
   }
-  return dummy.next // real head of the merged list
+  return dummy.next; // real head of the merged list
 }
 ```
 

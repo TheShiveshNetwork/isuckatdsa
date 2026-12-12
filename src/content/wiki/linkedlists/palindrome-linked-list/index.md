@@ -20,33 +20,33 @@ This chapter has already built that plan, piece by piece. Find the middle with t
 ```js
 // middle + flip second half + compare - O(n) time, O(1) extra space
 function isPalindrome(head) {
-  if (head == null || head.next == null) return true
+  if (head == null || head.next == null) return true;
 
-  slow = head
-  fast = head
+  slow = head;
+  fast = head;
   while (fast.next != null && fast.next.next != null) {
-    slow = slow.next
-    fast = fast.next.next
+    slow = slow.next;
+    fast = fast.next.next;
   }
   // slow is the last node of the first half:
   // the exact middle for odd length, the first middle for even length
 
-  second = reverseList(slow.next) // flip the second half in place, reuse same nodes
+  second = reverseList(slow.next); // flip the second half in place, reuse same nodes
 
-  left = head
-  right = second
-  result = true
+  left = head;
+  right = second;
+  result = true;
   while (right != null) {
     if (left.val != right.val) {
-      result = false
-      break
+      result = false;
+      break;
     }
-    left = left.next
-    right = right.next
+    left = left.next;
+    right = right.next;
   }
 
-  slow.next = reverseList(second) // flip it back, leave the list as you found it
-  return result
+  slow.next = reverseList(second); // flip it back, leave the list as you found it
+  return result;
 }
 ```
 

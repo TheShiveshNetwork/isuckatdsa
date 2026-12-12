@@ -113,4 +113,3 @@ Your detective shift with Maya is over and you are trying very hard not to look 
 Maya looks at you, tucks that evidence tag she kept as a souvenir into your hand and says, "This was fun." And you want to say something to her. You have something to say. She starts fixing her bag, slightly tilts her head to the right still looking down and says, "I have to go complete the rest of my missions." Then she takes a quick glance at you with her shiny eyes which seemed a little more shiny in that moment and says, "Maybe our paths will collide again, who knows, may be just to crack another weird code some day." She smiles, turns to go. You still want to tell her something. She starts walking away into the beautiful sunlight that is slowly starting to emerge as the morning is almost arrived. She stops for a second, turns around and says:
 
 "Oh, I forgot to ask, what is your name?"
-

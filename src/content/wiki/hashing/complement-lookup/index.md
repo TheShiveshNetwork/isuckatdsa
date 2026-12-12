@@ -46,4 +46,3 @@ Maya will make you reuse this complement check everywhere:
 If you remember one line for Maya, it is this: do not look for a pair, look for the complement in the cubbies.
 
 Whenever a problem whispers "two things that together make X," try `X - me` in your guest list before you add yourself. Maya will think you are psychic.
-

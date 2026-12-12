@@ -20,18 +20,18 @@ A dummy node fixes it by making the first real node feel like any other node. Th
 ```js
 // remove the first node whose val == target - O(n) time, O(1) extra space
 function removeValue(head, target) {
-  dummy = { val: 0, next: head } // fake node, val is never used
-  prev = dummy // prev always has a node after it, even at the start
-  cur = head
+  dummy = { val: 0, next: head }; // fake node, val is never used
+  prev = dummy; // prev always has a node after it, even at the start
+  cur = head;
   while (cur != null) {
     if (cur.val == target) {
-      prev.next = cur.next // skip cur; removing the head needs no special case
-      break
+      prev.next = cur.next; // skip cur; removing the head needs no special case
+      break;
     }
-    prev = cur // remember cur before moving, you will need it to relink
-    cur = cur.next
+    prev = cur; // remember cur before moving, you will need it to relink
+    cur = cur.next;
   }
-  return dummy.next // the real head, changed only if the first node was removed
+  return dummy.next; // the real head, changed only if the first node was removed
 }
 ```
 

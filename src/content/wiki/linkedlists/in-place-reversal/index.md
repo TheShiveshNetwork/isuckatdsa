@@ -22,15 +22,15 @@ The whole method is one safety rule: save the next node before you overwrite it.
 ```js
 // flip every arrow, reuse the same nodes - O(n) time, O(1) extra space
 function reverseList(head) {
-  prev = null
-  cur = head
+  prev = null;
+  cur = head;
   while (cur != null) {
-    nxt = cur.next // save first - this line is the whole safety rule
-    cur.next = prev // flip: point back at the node you came from
-    prev = cur // prev moves one step forward
-    cur = nxt // cur moves to the node you saved
+    nxt = cur.next; // save first - this line is the whole safety rule
+    cur.next = prev; // flip: point back at the node you came from
+    prev = cur; // prev moves one step forward
+    cur = nxt; // cur moves to the node you saved
   }
-  return prev // last node flipped is the new head
+  return prev; // last node flipped is the new head
 }
 ```
 

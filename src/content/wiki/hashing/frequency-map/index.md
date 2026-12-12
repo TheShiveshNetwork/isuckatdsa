@@ -39,4 +39,3 @@ Once the tally sheet is ready, you are now ready for all sort of follow up quest
 - What is the first color that appears only once?
 
 Whenever the question says "how many of each" or "most frequent," do not rescan the pile. Make a tally sheet like Maya did.
-

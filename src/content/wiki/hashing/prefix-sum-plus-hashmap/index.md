@@ -61,4 +61,3 @@ The same walk helps you both with a few cousins:
 - Longest stretch with sum K? You both store the first time you saw each running total, then compute distance.
 
 Whenever Maya asks "how many continuous stretches sum to K" and those sneaky negatives might appear, do not try the camera frame together. Keep a running total and ask your tally sheet if `pref - k` has shown up before.
-

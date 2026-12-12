@@ -55,4 +55,3 @@ A few details worth holding onto while you solve this with Maya:
 - You and Maya do not need a separate visited set. The start check already guarantees you only expand once per run. Fewer pockets, as [[foundations/core-patterns]] keeps reminding you both, is better. Maya will be more impressed by less code, not more.
 
 If the question says "consecutive without sorting" or "longest run where each step is plus one," you and Maya do not sort. You build the guest list together, find only the left edges, and walk forward by value.
-
