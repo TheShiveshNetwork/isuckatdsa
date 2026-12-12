@@ -44,4 +44,3 @@ Once you have the guest list idea, Maya will ask you for it again and again:
 You already saw this pocket check in [[foundations/core-patterns]] under state. There it was called `seen`. The only difference now is you know why `seen.has` is O(1) for Maya - the cubby for that key is computed, not searched.
 
 Whenever the question is about duplicate or unique and not about how many times, do not bring the tally sheet. Bring the guest list and keep impressing Maya.
-

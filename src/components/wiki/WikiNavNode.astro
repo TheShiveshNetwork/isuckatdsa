@@ -61,10 +61,11 @@ const shouldBeOpen = isChildActive(node);
           isRootCategory ? (
             <a
               href={node.href}
+              aria-current={isActive ? "page" : undefined}
               class:list={[
                 "block pb-1 pt-4 text-xs font-semibold uppercase tracking-widest group-first/trigger:pt-0 transition-colors",
                 isActive
-                  ? "font-medium text-primary"
+                  ? "-mx-1 rounded px-1 font-medium text-primary"
                   : "text-muted-foreground hover:text-foreground",
               ]}
             >
@@ -73,11 +74,12 @@ const shouldBeOpen = isChildActive(node);
           ) : (
             <a
               href={node.href}
+              aria-current={isActive ? "page" : undefined}
               class:list={[
                 "block py-1 text-xs font-medium transition-colors",
                 getIndentClass(depth),
                 isActive
-                  ? "font-medium text-primary"
+                  ? "rounded font-medium text-primary"
                   : "text-muted-foreground hover:text-foreground",
               ]}
             >
@@ -115,6 +117,7 @@ const shouldBeOpen = isChildActive(node);
   ) : (
     <a
       href={node.href}
+      aria-current={isActive ? "page" : undefined}
       class:list={[
         "block rounded py-px text-sm leading-snug transition-colors",
         getIndentClass(depth),

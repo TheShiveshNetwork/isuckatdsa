@@ -8,3 +8,68 @@ import WikiNav from "./WikiNav.astro";
 >
   <WikiNav />
 </StickySurface>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const activeLink = [
+      ...document.querySelectorAll<HTMLAnchorElement>('a[aria-current="page"]'),
+    ].find((link) => !link.closest("#mobile-nav"));
+    if (!activeLink) return;
+
+    // Make sure every ancestor collapsible in the desktop sidebar is open,
+    // so the active item is laid out before we measure it.
+    let openedAny = false;
+    let ancestor = activeLink.parentElement;
+    while (ancestor) {
+      if (
+        ancestor.matches('[data-slot="collapsible"]') &&
+        ancestor.getAttribute("data-state") !== "open"
+      ) {
+        ancestor.dispatchEvent(
+          new CustomEvent("collapsible:set", { detail: { open: true } }),
+        );
+        openedAny = true;
+      }
+      ancestor = ancestor.parentElement;
+    }
+
+    // Find the scrollable sidebar container without scrolling the window.
+    let container: HTMLElement | null = null;
+    let el: HTMLElement | null = activeLink.parentElement;
+    while (el && el !== document.body) {
+      const overflowY = getComputedStyle(el).overflowY;
+      if (overflowY === "auto" || overflowY === "scroll") {
+        container = el;
+        break;
+      }
+      el = el.parentElement;
+    }
+    if (!container) return;
+
+    const scrollContainer = container;
+    const centerActiveItem = () => {
+      const containerRect = scrollContainer.getBoundingClientRect();
+      const activeRect = activeLink.getBoundingClientRect();
+      if (activeRect.height === 0 || containerRect.height === 0) return;
+      const targetTop =
+        scrollContainer.scrollTop +
+        (activeRect.top - containerRect.top) -
+        (scrollContainer.clientHeight - activeRect.height) / 2;
+      const maxTop = Math.max(
+        scrollContainer.scrollHeight - scrollContainer.clientHeight,
+        0,
+      );
+      scrollContainer.scrollTo({
+        top: Math.min(Math.max(targetTop, 0), maxTop),
+        behavior: "instant" as ScrollBehavior,
+      });
+    };
+
+    // Two frames let the collapsible initialise and lay out before measuring.
+    requestAnimationFrame(() => requestAnimationFrame(centerActiveItem));
+    // If we had to open a section, re-centre once its slide transition settles.
+    if (openedAny) {
+      setTimeout(centerActiveItem, 300);
+    }
+  });
+</script>
