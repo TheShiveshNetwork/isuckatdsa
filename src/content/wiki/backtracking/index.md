@@ -11,48 +11,29 @@ chapter: "8"
 
 ### Overview
 
-Forget the word backtracking for a second. Picture a hotel with infinite hallways. It is not a normal hotel. Every time you reach an intersection, the hallway splits into 3 or 4 or 10 new hallways. You are looking for the one hallway that leads to the rooftop party. You have only two tools - a pencil and an eraser.
+The doll shelf is closed, the chalkboard joke is still up, and Maya is bored. So she announces game night at the cafe: a giant paper maze pinned to the back wall, six challenge rooms inside it, and a prize for whoever reaches the centre. You get exactly two tools. A pencil, to draw your path on the maze. An eraser, to rub a wrong turn away. That maze is this entire chapter, and the pencil and eraser are not decoration. They are the algorithm.
 
-You walk in, you pick the left hallway and you draw an arrow on the wall with your pencil so you remember you went left. You keep walking. Another split, you pick the middle hallway, another arrow. Then you hit a dead end. A wall. No party.
+Walk in, choose the left corridor, draw a pencil line so you remember you took it. Another junction, choose the middle, draw again. Then a dead end, a wall, no prize. Most people would cry here. You do not. You erase the last pencil line, step back one junction, and try the next corridor. Draw, walk, erase, try again. That erase-and-retry step is literally what backtracking means, and every note in this chapter is the same maze with a different rule for what counts as a dead end.
 
-Most people would cry here. You do not. You pull out the eraser, you erase that last arrow, you walk back one step, and you try the next hallway. That walk back and erase is literally what backtracking means.
+You have met the walker before. In [[recursion]] the Lazy Boss from [[foundations/core-patterns]] did one tiny piece and sent a smaller copy of himself deeper. Backtracking is that same boss, now exploring a maze instead of opening dolls: at every junction he does not send one smaller self, he tries hallway after hallway, each one a deeper call. Draw the whole walk as a picture and you get the decision tree: the root is "I have chosen nothing yet", every branch is one choice, every leaf is either the prize or a wall. It is the deep first walk you will meet again in [[graphs/bfs-vs-dfs]], except here you are building the tree as you walk it, not handed one.
 
-That is the entire chapter. Everything from [[backtracking/subsets-permutations-combinations]] to [[backtracking/n-queens]] to [[backtracking/word-search]] is just this hotel, just with different rules for what counts as a dead end.
+What makes backtracking smarter than plain brute force is the eraser used early. Brute force would walk every corridor to its very end and only then check whether the path was any good. You check as you draw. The moment a corridor turns into a visible dead end, you stop, erase, and turn back. That early stop is called pruning, the same early exit from [[foundations/core-patterns]]: leave the party when you already know it cannot work. Two queens already glaring at each other? Dead end, erase the last queen, do not bother placing the remaining six. Sum already past the target? Dead end, erase, next number. Pruning does not change the worst case, a huge maze can still force exploring nearly everything, but it is the difference between wandering forever and finishing the game.
 
-## Why this hotel keeps showing up
+You will know you are in this maze when a problem says any of these:
 
-In [[recursion]] we met the lazy boss. The boss says "I will do one tiny piece, my intern will do the rest." Backtracking is that same boss, but now the boss is an explorer. He does not have one intern. He has one intern per hallway.
+- "Find all..." or "Generate all..." - collect every leaf that reaches the prize, like [[backtracking/subsets-permutations-combinations]] and [[backtracking/generate-parentheses]].
+- "Does there exist a way..." or "Count the ways..." with choices and rules - find one prize path, or count them all, like [[backtracking/word-search]] and [[backtracking/n-queens]].
+- Small `n`, often `n` at most `10` or `20` - the problem setter is telling you exponential exploring is acceptable here. If `n` were `100000`, they would expect [[dp]] or [[greedy]], not a maze walk.
 
-At each intersection he tells every intern "you go explore your hallway and report back." Each intern reaches another intersection and does the same thing. That is recursion + branching. It is also the same deep walk you saw in [[graphs/bfs-vs-dfs]], just on a tree you are building as you walk, not a tree someone gave you.
+While you walk, you carry exactly one bag: your pencil path, called `path` or `current` in code. Going deeper adds one pencil line to the bag. Backtracking removes that same line. One shared bag, one pencil, one eraser, for every room of the maze. Hold that picture and the next note is easy, because it names the three moves you repeat at every junction: choose, explore, un-choose.
 
-The tree is called the decision tree. Every node is a choice you made so far. Every edge is a new choice. The root is "I have chosen nothing yet." Leaves are "I cannot go further," either because you found the party or you hit a wall.
+Tonight's rooms, in order:
 
-## Brute force vs backtracking - the eraser makes you smart
+- [[backtracking/choose-explore-un-choose]] - the three-step dance at every junction, hat on, explore, hat off
+- [[backtracking/subsets-permutations-combinations]] - the tasting box, the movie van, and the photo line: grouping versus ordering
+- [[backtracking/combination-sum]] - the snack counter, exact change with reusable and one-time prices
+- [[backtracking/n-queens]] - the chessboard corner, where neighbours glare along rows, columns, and diagonals
+- [[backtracking/word-search]] - the letter-tile floor, chalking tiles you may need to reuse
+- [[backtracking/generate-parentheses]] - the bracelet craft table, building every balanced string
 
-Plain brute force would list every single possible full path, then at the end check if it is valid. That is like walking every hallway to the very end even when you can already see it is a dead end from far away.
-
-Backtracking is lazier and smarter. You check early. The moment you know this hallway can never lead to the party, you stop, erase, and turn back. That early stop is called pruning. It is the same early exit idea from [[foundations/core-patterns]] where we said "leave the party when you found your friend."
-
-- Need to place queens but two already attack each other in [[backtracking/n-queens]]? Dead end. Erase and try next column. No need to place the other 6 queens.
-- Building brackets in [[backtracking/generate-parentheses]] and you already have more closes than opens? Dead end. Erase.
-- Adding numbers in [[backtracking/combination-sum]] and your sum already passed the target? Dead end.
-
-You still might explore a lot. Worst case the hotel is huge and you do explore everything. But in practice the eraser saves you from wandering forever.
-
-## The two questions that tell you it is this hotel
-
-If a problem says any of these, your brain should whisper backtracking hotel:
-
-1. "Find all possible..." or "Generate all..." - they want every leaf that reaches the party. See [[backtracking/subsets-permutations-combinations]] and [[backtracking/generate-parentheses]].
-
-2. "Does there exist a way..." or "Count the ways..." with choices and constraints - they want to know if any path reaches the party or how many do. See [[backtracking/word-search]] and [[backtracking/n-queens]].
-
-If they also give you a small `n` like `n <= 10` or `n <= 20`, that is the interviewer telling you "exponential is okay, just explore the hotel." If `n` was 100000, they would expect [[dp]] or [[greedy]], not this.
-
-## What you carry in your pockets
-
-While you walk, you only ever carry one bag. Call it `path` or `current` or `bag`. It holds the arrows you have drawn so far. When you go deeper you add one arrow to the bag. When you backtrack you remove that same arrow from the bag. One shared bag, one pencil, one eraser. Every problem reuses that bag.
-
-The next chapter [[backtracking/choose-explore-un-choose]] will give that dance a name. Remember the hotel and the bag and you will never forget which line comes before the recursive call and which line comes after.
-
-Next up, we learn the three-step dance you do at every single intersection.
+Draw with the pencil. Erase without fear. The maze looks infinite from the entrance, but every dead end you erase is a hallway nobody has to walk twice.

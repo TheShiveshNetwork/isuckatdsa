@@ -11,80 +11,41 @@ chapter: "8.5"
 
 ### Overview
 
-If [[backtracking/n-queens]] was placing wardens on a board, this is walking on the board itself. You have a letter tile floor, like the grid in [[matrix/number-of-islands]] or [[matrix/flood-fill]], and a word like `ABCCED` taped to your chest. Can you spell it by stepping to tiles up, down, left, right, without stepping on the same tile twice in the same walk?
+Next room in Maya's maze, and the chessboard is swept away. In its place, a floor of letter tiles, the grid you have walked before in [[matrix/number-of-islands]] and [[matrix/flood-fill]], and a target word taped to your chest: `ABCCED`. The game: spell the word by stepping tile to tile, up, down, left, right only, never stepping on the same tile twice within one walk. You may start on any tile, and tiles may be reused across different attempts, just never inside a single spelling. That one "within one walk" clause is the entire reason this room needs an eraser, and Maya has brought chalk.
 
-You can start on any tile. You can reuse tiles across different tries, just not within one single spelling walk. That "within one walk" is why you need the eraser again.
-
-## The sneaky mental image - chalk on floor tiles
-
-Walk like this. You stand on a tile that matches the first letter. You take chalk and scribble `#` on that tile so you know "I was here, do not step again on this walk." Then you look at the 4 neighbours. For each neighbour that matches the next letter and is not scribbled, you step there, scribble, go deeper. If you finish the whole word, you found the party. If all neighbours fail, you step back and wipe the chalk off that tile before trying the next starting tile.
-
-That chalk is your pencil and eraser from [[backtracking]]. On the costum shop bag you pushed and popped. Here your bag is the board, and pushing is overwriting the tile, popping is restoring it.
-
-Same three steps from [[backtracking/choose-explore-un-choose]], just painted on floor:
-
-1. Choose - `board[r][c] = '#'` and move to next letter index
-2. Explore - recursively try all 4 neighbours
-3. Un-choose - `board[r][c] = originalLetter` so next path sees clean floor
-
-## The code you can always rewrite from memory
+Walk it the way the game is played. You stand on a tile holding the first letter. Before stepping anywhere, you chalk an `X` over that tile: I was here, this tile is spent for this walk. Then look at the four neighbours. Any neighbour holding the next needed letter gets chalked and stepped on, and the walk goes deeper from there, chalking as it goes. Finish the last letter and the word is spelled, prize found. Run out of matching neighbours and the walk is a dead end, so you step back and rub the chalk off the tile you are leaving, freeing it for the next attempt that starts elsewhere. That chalk is the pencil line from [[backtracking]] and the bag from [[backtracking/choose-explore-un-choose]], except the bag is the floor itself: choosing a tile means overwriting it, un-choosing means restoring the letter underneath.
 
 ```js
-// word search - find if word exists anywhere on board
+// word search - chalk the tile, walk to neighbours, restore the letter
 function exist(board, word) {
   rows = board.length
   cols = board[0].length
-
   function dfs(r, c, i) {
-    if i == word.length: return true // all letters matched, party found
-    if r < 0 or r >= rows or c < 0 or c >= cols: return false
-    if board[r][c] != word[i]: return false // tile does not have the letter I need
-
-    // 1. choose - mark visited with chalk
+    if i == word.length:
+      return true // every letter matched, prize found
+    if r < 0 or r >= rows or c < 0 or c >= cols:
+      return false // walked off the floor, dead end
+    if board[r][c] != word[i]:
+      return false // wrong letter under my feet, dead end, prune before chalking
     temp = board[r][c]
-    board[r][c] = '#'
-
-    // 2. explore - 4 neighbours like in [[matrix/flood-fill]]
-    found = dfs(r + 1, c, i + 1) or
-            dfs(r - 1, c, i + 1) or
-            dfs(r, c + 1, i + 1) or
-            dfs(r, c - 1, i + 1)
-
-    // 3. un-choose - erase chalk so other walks can use this tile
-    board[r][c] = temp
-
+    board[r][c] = '#' // 1. choose: chalk this tile as spent on this walk
+    found = dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or
+            dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1) // 2. explore, four directions
+    board[r][c] = temp // 3. un-choose: rub the chalk off, letter restored
     return found
   }
-
-  // try every tile as starting point, like trying every hallway entrance
   for r in 0 .. rows - 1:
     for c in 0 .. cols - 1:
       if dfs(r, c, 0) == true:
-        return true
+        return true // try every tile as the first letter
   return false
 }
 ```
 
-That is the entire file. No `used` set, no extra visited matrix. Just borrow the board itself for a second. That saves O(rows * cols) extra space and is a classic interview flex.
+Read the guard order, because it is the room's whole safety rule. Bounds first, letter match second, chalk third. Mark before checking the letter and you have scribbled over the very clue you needed to compare, the tile now says `#` forever and no walk can ever use it again. The letter check before chalking is also the prune from [[backtracking]] doing quiet work: a tile holding the wrong letter never gets chalked, never spawns four neighbour calls, dies at the door for O(1). And the restore line after the four neighbour calls is the eraser, unconditional. Found or not found, the chalk comes off before returning, because the next starting tile's walk may legitimately need this exact tile, somewhere in its middle.
 
-## Why this puzzles everyone
+The contrast that makes this room stick is with the walks you already know from [[matrix/flood-fill]] and [[matrix/number-of-islands]]. There, painting a tile was permanent on purpose: once a tile was claimed, no later walk would ever need it, so the paint stayed and the walk never looked back. Here the same four-neighbour walk must undo itself, because a tile blocked in one spelling attempt is a perfectly good tile in another. Backtracking is flood fill with an eraser. Same feet, same directions, one extra chalk-rubbing step, and that step is the whole chapter in miniature.
 
-Two mistakes break everything and they both are about the eraser:
+Two mistakes break every first attempt at this floor, and both are eraser mistakes. Forget to restore, and tiles stay chalked after their walk dies, so later starting tiles fail for reasons invisible in the code: the floor looks clean in your head and is secretly full of `X`s. Restore the wrong thing, or skip saving the letter before chalking, and the floor itself gets corrupted, letters replaced by `#` permanently. Save the letter, chalk, explore, restore the saved letter. Four beats, no improvisation.
 
-- **You forget to restore**. Then tile stays `#` and the next starting search thinks that tile is permanently blocked. Your second search fails for no reason.
-
-- **You mark before checking.** You must check `board[r][c] != word[i]` before marking. If you mark first, you lose the letter you needed to compare.
-
-And one optimisation that saves you from wandering:
-
-- **Check before you call.** That `board[r][c] != word[i]` is early pruning like in [[foundations/core-patterns]]. No point scribbling if this tile does not even hold the letter I need next.
-
-## Word Search vs Flood Fill vs Islands
-
-In [[matrix/flood-fill]] and [[matrix/number-of-islands]] you also walk 4 neighbours with DFS, but those walks never need to backtrack because you never reuse a tile in any future walk - once painted, it stays painted. Here you must undo, because the same tile might be part of a completely different spelling that starts elsewhere. Backtracking is flood fill with an eraser.
-
-## To remember forever
-
-Tile with right letter? Chalk it, go to next letter in neighbour, come back and wipe chalk. Start everywhere. If board was bigger or you needed to find many words at once, you would build a [[trie]] and do [[trie/word-search-ii]]. That is the same chalk walk, just chasing many words together.
-
-Next is the most satisfying one - [[backtracking/generate-parentheses]] where your chalk is just counting how many `(` and `)` you have used.
+One memory hook carries the room: right letter? Chalk it. Wrong letter, off the floor, or already chalked? Dead end, step back. Neighbours exhausted? Rub the chalk off on your way out. Start on every tile, because the word's first letter is hiding somewhere and the walk that finds it gets to keep its chalk until every spelling is done. If someday the chest card holds fifty words instead of one, this same chalk walk gets a dictionary shortcut in [[trie/word-search-ii]], chasing many words down the same tiles. Tonight, one word, one piece of chalk, and an eraser that earns its keep. Last room of the maze trades tiles for string in [[backtracking/generate-parentheses]].

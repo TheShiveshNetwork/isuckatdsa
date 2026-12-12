@@ -11,99 +11,71 @@ chapter: "8.3"
 
 ### Overview
 
-You are in a snack shop with Maya, but now there is a cash counter with a display that says `target`. On the shelf are plates with numbers like `[2,3,6,7]` and the price tag is the number itself. Maya challenges you - "make me exactly `7` rupees using those plates. You can reuse a plate as many times as you want."
+Third room of the paper maze from [[backtracking]], and the costume trunk is gone. In its place, a snack counter. On the shelf sit plates priced `2, 3, 6, 7`, and above the counter a display reads today's target: `7`. Maya's challenge, exactly as the snack shop always asks it: make exactly `7` using those plates. The bag from [[backtracking/choose-explore-un-choose]] is now a tray, the dance is unchanged, but the tray also carries a running total, and the display is watching it. Order still does not matter, `[2, 2, 3]` and `[3, 2, 2]` are the same pile of snacks, so the walk stays forward-only like the tasting box in [[backtracking/subsets-permutations-combinations]], or Maya will make you count the same purchase twice and charge you for both.
 
-How would you try it with your bag from [[backtracking]] and the dance from [[backtracking/choose-explore-un-choose]]?
+The whole problem then squeezes into one question, the one-character difference this room exists to teach: after you use a plate, may you use that same plate again? Two versions of the challenge hang side by side on the counter, and they differ by a single step in the recursive call.
 
-You dump your bag on the counter, you look at the display, you keep trying plates, but you go forward only like in [[backtracking/subsets-permutations-combinations]] tea party, otherwise you will count `[2,2,3]` and `[2,3,2]` as different and Maya will laugh at you. Order does not matter here.
-
-## Version 1 - You can reuse the same plate again and again
-
-Target `7` with `[2,3,6,7]`. Answers are `[2,2,3]` and `[7]`. Note `[2,2,3]` uses `2` twice. Reuse is allowed.
-
-The dance is almost the same as subsets, but you carry a running total. You stand at `start`, you try each plate from `start` onward, you add it to your bag and to your sum, you explore, you erase.
-
-The one weird difference is the recursive call stays at `i`, not `i + 1`. Because you are allowed to use the same shelf again. The hotel hallway loops back to itself.
+Version one, reusable plates. Each price shelf holds unlimited plates, so after choosing plate `i` you explore again from `i`, staying on the same shelf. Target `7` from `[2, 3, 6, 7]` gives exactly two trays: `[2, 2, 3]` and `[7]`. Notice `[2, 2, 3]` uses the `2` plate twice, which the staying-at-`i` call is precisely what allows.
 
 ```js
-// combination sum 1 - reuse allowed, try same plate again
+// combination sum I - reuse allowed, stay at the same plate
 function combinationSum(nums, target) {
-  nums.sort((a,b) => a - b) // sort so we can prune early
+  nums.sort((a, b) => a - b) // prices ascending, so overshoot prunes the rest
   ans = []
   path = []
-
   function dfs(start, sum) {
     if sum == target:
-      ans.push([...path])
+      ans.push(copy of path) // exact change, tray complete
       return
-    if sum > target:
-      return // overpaid, prune like in [[foundations/core-patterns]]
-
     for i in start .. nums.length - 1:
-      if sum + nums[i] > target: break // sorted, further plates only bigger
-
-      path.push(nums[i])   // 1. choose
-      dfs(i, sum + nums[i]) // 2. explore, stay at i to allow reuse
-      path.pop()           // 3. un-choose
+      if sum + nums[i] > target:
+        break // sorted prices: every later plate costs even more, all overshoot too
+      path.push(nums[i]) // 1. choose
+      dfs(i, sum + nums[i]) // 2. explore, stay at i, this plate may be reused
+      path.pop() // 3. un-choose
   }
-
   dfs(0, 0)
   return ans
 }
 ```
 
-Play it mentally for target `7`:
+Walk it honestly, because the trace changes what people think the code does. Choose `2`, sum `2`. Choose `2` again, sum `4`. Choose `2` a third time, sum `6`. Now at sum `6` the loop tries the `2` plate again: `6 + 2` overshoots `7`, and because prices are sorted the `break` stops the whole loop, no tray at sum `8` is ever built. Backtrack, erase that third `2`, tray is `[2, 2]` at sum `4`. The loop moves to the `3` plate: `4 + 3` is `7`, exact change, `[2, 2, 3]` saved. Backtrack all the way out, eventually the lone `7` plate saves `[7]`. Two trays, no overshoot tray ever constructed. That `break`, not a check after choosing, is the prune doing its job before the pencil moves.
 
-- pick `2` sum=2 -> pick `2` sum=4 -> pick `2` sum=6 -> pick `2` sum=8 over, erase last 2 -> pick `3` sum=7 hey ans `[2,2,3]` -> back, erase ...
-- That `dfs(i, ...)` is why you could pick `2` three times.
-
-If you mistakenly wrote `dfs(i+1, ...)` you would only get `[7]`. That tiny `i` vs `i+1` is the entire question and the fastest way to lose marks.
-
-## Version 2 - You can use each plate only once
-
-Maya changes rule. "One plate, one use. There is only one of each on the shelf." Now with `[2,3,6,7]` target `7`, only `[7]` works, `[2,2,3]` is not allowed because you would need two `2`s and there is only one.
-
-Same shop, one character change:
+Version two, one-time plates. Maya flips the sign on the shelf: exactly one of each price exists. Now `[2, 2, 3]` is impossible, there is only one `2` in the building, and target `7` gives only `[7]`. The dance changes by one character: explore from `i + 1`, moving past the used plate forever.
 
 ```js
-// combination sum 2 - use once, move to i + 1
-for i in start .. nums.length - 1:
-  path.push(nums[i])
-  dfs(i + 1, sum + nums[i]) // i + 1, cannot stay, plate gone after use
-  path.pop()
+// combination sum II - each plate once, move forward past it
+function combinationSumOnce(nums, target) {
+  nums.sort((a, b) => a - b)
+  ans = []
+  path = []
+  function dfs(start, sum) {
+    if sum == target:
+      ans.push(copy of path)
+      return
+    for i in start .. nums.length - 1:
+      if i > start and nums[i] == nums[i - 1]:
+        continue // duplicate price at this layer, already tried, same trays would result
+      if sum + nums[i] > target:
+        break // sorted, later plates only pricier
+      path.push(nums[i]) // 1. choose
+      dfs(i + 1, sum + nums[i]) // 2. explore past this plate, it is gone now
+      path.pop() // 3. un-choose
+  }
+  dfs(0, 0)
+  return ans
+}
 ```
 
-That is exactly the combinations photo vs tea split from [[backtracking/subsets-permutations-combinations]]. Reuse = stay, use once = move forward.
+That duplicate skip deserves its own breath, because it is the version of this room nobody expects. Suppose the shelf accidentally holds three indistinguishable `2` plates, as in `[2, 5, 2, 1, 2]` with target `5`. Without the skip, the dance happily reports `[1, 2, 2]` once per choice of which physical `2` plates were picked, three identical trays wearing different price tags. Sorting puts the twins together, and the skip says: at this junction, once a `2` has been tried as the next plate, do not try another `2` as the next plate. The `i > start` guard is the subtle half. It skips duplicates only among sibling choices at the same junction, never across depths, so `[1, 2, 2]` remains reachable using two `2`s at different levels of the tray. Skip across depths and you would ban the second `2` entirely, and the answer would vanish.
 
-## Version 3 - Shelf has duplicates, like `[2,5,2,1,2]` need target `5`
+Sort is doing two jobs at once in this room, and naming them beats memorising them. First, pruning: with prices ascending, the first plate that overshoots the target condemns every later plate too, so `break` replaces checking them one by one, and this only works because snack prices are positive, each addition makes the sum bigger, never smaller. Second, de-duplication: equal prices must sit side by side before the sibling skip can see them. Lose the sort and both tricks collapse, which is why this room always sorts on entry.
 
-Shopkeeper accidentally put three `2`s on display, all look identical. Naive dance will give you `[1,2,2]` three times and interviewer will frown.
+Pin the counter rules to the wall:
 
-Same fix as before - sort, and at the same layer skip same number after you already tried it:
+- Reusable plates? Explore from `i`, stay on the same shelf.
+- One-time plates? Explore from `i + 1`, move past the used plate.
+- Duplicate plates? Sort, then skip `i > start` with the same price as the previous choice at this junction.
+- Positive prices and a sorted shelf? Overshoot means `break`, not `continue`, because later choices only cost more.
 
-```js
-nums.sort((a,b) => a-b)
-for i in start .. nums.length - 1:
-  if i > start and nums[i] == nums[i-1]: continue // same shop layer, already tried this price
-  path.push(nums[i])
-  dfs(i + 1, sum + nums[i])
-  path.pop()
-```
-
-That `i > start` skip is your de-duplication friend from subsets. You skip the duplicate only at the same depth, not across different depths. So `[1,2,2]` can still use two `2`s from different depths, you just do not start the same depth twice with another `2`.
-
-## Why we sorted
-
-Two reasons, both worth it:
-
-1. Pruning. If `sum + nums[i] > target` and shelf is sorted, you know every plate after `i` is even bigger, so `break` right away. Without sorting you would have to try them all pointlessly.
-
-2. De-duplication. Skipping `nums[i] == nums[i-1]` only works if duplicates are next to each other.
-
-## Remember snack shop forever
-
-- Reusable plates? Stay at `i`.
-- One time plates? Go to `i + 1`.
-- Duplicate plates? Sort and skip `i > start and same as before`.
-
-Same pencil and eraser from [[backtracking]], same tea party forward-only walk, just now your bag has a running total display. Next up in [[backtracking/n-queens]] we give the bag a chessboard and the warden gets a lot stricter.
+Same pencil and eraser from [[backtracking]], same tray bag, one running total added. Next room trades the counter for a chessboard, and the neighbours get considerably angrier in [[backtracking/n-queens]].

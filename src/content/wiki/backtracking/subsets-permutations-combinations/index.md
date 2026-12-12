@@ -11,150 +11,84 @@ chapter: "8.2"
 
 ### Overview
 
-Same hotel from [[backtracking]] and same dance from [[backtracking/choose-explore-un-choose]], just three different party invitations. Your friends are `A, B, C`. Let's throw three different parties and watch how the guest list changes.
+Same paper maze from [[backtracking]], same hat-on-hat-off dance from [[backtracking/choose-explore-un-choose]], and now Maya hands you three party invitations in a row. This is the page people mix up most, so we will make it impossible to mix up: same friends `A, B, C`, three different rules, three different dances that differ by almost nothing. The differences are tiny. They are also the entire exam.
 
-This is the page people mix up the most, so let's make it impossible to mix up again.
+First invitation, the tasting box. Maya packs a box from today's ingredients, any group at all, even empty, even everything. Order inside the box does not matter, because a tasting box with `A` then `B` tastes the same as `B` then `A`. For `[A, B, C]` the boxes are `[]`, `[A]`, `[B]`, `[C]`, `[A,B]`, `[A,C]`, `[B,C]`, `[A,B,C]`: `2^n` boxes for `n` ingredients. These are subsets.
 
-## Story 1 - Subsets: Who is coming for tea?
-
-Maya throws a tea party. She says "any group of my friends can come, in any size, even empty, even everyone. Order does not matter." Tea does not care if `A` arrived before `B`.
-
-So for `[A, B, C]` the guest lists are:
-
-```
-[]  [A]  [B]  [C]  [A,B]  [A,C]  [B,C]  [A,B,C]
-```
-
-That is 2^n groups. How do you build them with the costume shop dance?
-
-You walk the line once, left to right. At each friend you make a yes or no decision. Pick him in your bag or skip him, then move to the next friend. You never go backwards.
-
-The trick is the `start` pointer. It says "I have already decided about everyone before `start`, now I only decide about people from `start` onward." That forward-only rule stops you from making the same group twice like `[A,B]` and `[B,A]` - tea does not need both.
+Walk the ingredients once, left to right, with a `start` pointer marking the first ingredient you have not decided about yet. At each junction you may take any ingredient from `start` onward into the bag, then explore from just after it, `i + 1`. Forward only, never backwards, so the same box can never be packed twice in two orders. And because any size box is a valid answer, including empty, you copy the bag into the answers at every junction, not only at the leaves. Every hallway in this room is a prize.
 
 ```js
-// subsets - order does not matter, forward only
+// subsets - any group, forward only, save at every junction
 function subsets(nums) {
   ans = []
   path = []
-
   function dfs(start) {
-    ans.push([...path]) // every stop is a valid tea group, even empty
-
+    ans.push(copy of path) // every junction is a valid box, even the entrance
     for i in start .. nums.length - 1:
-      path.push(nums[i])  // 1. choose
-      dfs(i + 1)          // 2. explore with next friend onward
-      path.pop()          // 3. un-choose
+      path.push(nums[i]) // 1. choose this ingredient
+      dfs(i + 1) // 2. explore, deciding only about later ingredients
+      path.pop() // 3. un-choose
   }
-
   dfs(0)
   return ans
 }
 ```
 
-Notice `ans.push` is at the top, before the loop. Every node in the hotel hallway is an answer, not just the leaves. Remember that for the next story.
-
-## Story 2 - Combinations: Pick exactly K for movie night
-
-Now Maya says "I can only take exactly 2 friends to the movie." Same tea logic, but you only want groups of size 2.
-
-```
-[A,B]  [A,C]  [B,C]
-```
-
-Code? Exact same as subsets, you just add a bouncer at the door.
+Second invitation, the movie van. Maya can take exactly `2` friends to the film tonight. Same tasting-box walk, same forward-only `start`, but now the bouncer at the van door only lets full groups of `k` in, and sends back any branch that can never fill the van. For `[A, B, C]` with `k = 2`: `[A,B]`, `[A,C]`, `[B,C]`. These are combinations, subsets with a size limit, and the dance changes by exactly two lines: stop and save when the bag reaches size `k`, and prune when the ingredients remaining from `start` are too few to ever reach `k`.
 
 ```js
-// combinations - k out of n, same forward dance
+// combinations - exactly k, same forward walk, bouncer at size k
 function combine(nums, k) {
   ans = []
   path = []
-
   function dfs(start) {
     if path.length == k:
-      ans.push([...path])
-      return // full van, do not add more
+      ans.push(copy of path) // van full, this group is an answer
+      return
     if path.length + (nums.length - start) < k:
-      return // prune - not enough friends left to fill van, like in [[foundations/core-patterns]] early exit
-
+      return // prune: not enough friends left in the corridor to fill the van
     for i in start .. nums.length - 1:
-      path.push(nums[i])
-      dfs(i + 1)
-      path.pop()
+      path.push(nums[i]) // 1. choose
+      dfs(i + 1) // 2. explore forward only
+      path.pop() // 3. un-choose
   }
-
   dfs(0)
   return ans
 }
 ```
 
-Still `i + 1`. Still forward only. If you needed combinations that sum to a target, you would keep the forward `i + 1` and add a sum check - that is exactly [[backtracking/combination-sum]].
-
-## Story 3 - Permutations: Photo line, order matters
-
-Now Maya says "Line up for a photo. Who stands first matters." Groups `[A,B]` and `[B,A]` are now different. Order matters, so you cannot just go forward.
-
-For `[A, B, C]` there are 6 lines:
-
-```
-[A,B,C]  [A,C,B]  [B,A,C]  [B,C,A]  [C,A,B]  [C,B,A]
-```
-
-You are no longer asking "should I include this friend?" You are asking "who stands in position `pos` next?" Anyone who is not already in the line can go next. So you need a notebook to remember who is already used.
+Third invitation, the photo line. Maya lines `A, B, C` up for a photo and who stands first matters, so `[A,B]` and `[B,A]` are different prizes now. There are `6` lines: `ABC, ACB, BAC, BCA, CAB, CBA`. The question at each junction flips: not "should I take this friend?" but "who stands in the next position?" Anyone not already in the line may stand next, so the forward-only `start` pointer is useless here, you loop over everyone every time, and you need a used notebook to remember who is already standing in the photo, the guest-list idea from [[hashing/seen-it-before]] doing guard duty. Answers live only at the leaves now, a full line, because a half-filled photo is not a photo.
 
 ```js
-// permutations - order matters, need used notebook
+// permutations - order matters, loop over everyone, used notebook decides
 function permute(nums) {
   ans = []
   path = []
-  used = array of false size nums.length // same bouncer from [[hashing/seen-it-before]]
-
+  used = array of false, one per friend // the "who is already in" notebook
   function dfs() {
     if path.length == nums.length:
-      ans.push([...path]) // only leaves are answers now
+      ans.push(copy of path) // line complete, and only now
       return
-
     for i in 0 .. nums.length - 1:
-      if used[i] == true: continue // already in photo line
-
+      if used[i] == true:
+        continue // already standing in the photo
       used[i] = true
-      path.push(nums[i]) // 1. choose
-
-      dfs()              // 2. explore - position filled, try next position
-
-      path.pop()         // 3. un-choose
-      used[i] = false    // erase from used notebook too
+      path.push(nums[i]) // 1. choose who stands next
+      dfs() // 2. explore, fill the next position
+      path.pop() // 3. un-choose
+      used[i] = false // erase from the notebook too, or nobody can stand there again
   }
-
   dfs()
   return ans
 }
 ```
 
-Spot the differences, they are tiny but they are the whole exam:
+One wrinkle waits behind all three invitations: duplicate friends. If the list is `[A, A, B]`, the naive dance packs the same group more than once, because the two `A`s look identical but sit in different chairs. The cure differs by dance, and saying which cure goes with which dance is worth marks. For the forward dances, subsets and combinations, sort first so duplicates sit side by side, then at each junction skip a choice when `i > start` and this ingredient equals the previous one: this layer already tried that letter, trying its twin here would only rebuild the same groups. For permutations, sort first as well, but the skip needs one extra guard tied to the used notebook: skip when `i > 0`, the ingredient equals the previous one, and that previous twin is currently unused. In words, an identical twin may be chosen only after its earlier twin has already been chosen somewhere in the line, which forces duplicates into one fixed relative order and kills the repeats. Same friends, same sort, two different skip lines. Do not swap them.
 
-- Subsets and combinations loop from `start` to end and call `dfs(i + 1)`. Permutations loop from `0` to end and use `used`.
-- Subsets saves answer at every node. Permutations saves only when `path.length == n`.
+Now pin the three invitations to the wall so they never blur again:
 
-## The "oh no duplicates" fix
+- **Tasting box, subsets:** yes-or-no per friend, forward only from `start`, save at every junction. Order never matters.
+- **Movie van, combinations:** the tasting box with a size limit `k` and a not-enough-left prune. Still forward only, order never matters.
+- **Photo line, permutations:** who stands next, loop over everyone, `used` notebook decides, save only at full length. Order is the whole point.
 
-If your friends list is `[A, A, B]` with duplicate letters or numbers, naive dance will spit duplicate tea groups. Sort first, then when you are in the loop, if `i > start and nums[i] == nums[i-1]` then skip it. You are saying "I already tried this same letter at this same layer, do not try it again." The first copy at this layer handles all groups for that letter.
-
-```js
-for i in start .. nums.length - 1:
-  if i > start and nums[i] == nums[i-1]: continue // same letter, same layer, skip
-  path.push(nums[i])
-  dfs(i + 1)
-  path.pop()
-```
-
-Same fix works for permutations with `used`, just check `if used[i-1] == false` extra.
-
-## How to never confuse them again
-
-Tea party = subsets = yes or no for each person, forward only, every hallway is an answer.
-
-Movie van = combinations = subsets but stop at size k.
-
-Photo line = permutations = who stands next, need used set, loop over everyone.
-
-Next time you see "generate all..." look at the story. Tea, van, or photo? Then you already know whether to use `start` or `used` and where to save your answer. And yes, all three are just choose, explore, un-choose from [[backtracking/choose-explore-un-choose]] wearing different hats.
+Next time a problem says generate all, ask Maya's three questions before writing code: is order a different answer here, is there an exact size, and does every halfway bag count or only complete ones? Answer those, and the dance from [[backtracking/choose-explore-un-choose]] picks its own costume.

@@ -11,76 +11,40 @@ chapter: "8.1"
 
 ### Overview
 
-If [[backtracking]] is exploring a hotel with a pencil and an eraser, this page is the exact dance you do at every single intersection. You will do it 100 times in one problem, but it is always the same three moves. Tattoo this on your hand if you have to.
+Inside the paper maze from [[backtracking]], the first room is a costume trunk, because of course it is. Maya's rule for the room: find every outfit that reaches the prize, using hats from the trunk. There is a mirror, a bag for the outfit so far, and the pile of hats. This room teaches the only dance in the whole chapter. You will perform it hundreds of times tonight, in every room, with different costumes. Learn the steps here and the rest of the night is rehearsal.
 
-Forget queens and words and sums for now. Picture a costume shop with a big pile of hats. You are trying to find every outfit that reaches the rooftop party from [[backtracking]].
+At every junction, for every choice you could make, exactly three moves, in exactly this order:
 
-There is a mirror, a bag, and a pile.
+- **Choose.** Pick one hat and put it in the bag. Pencil line drawn. In code: `path.push(choice)`.
+- **Explore.** Walk deeper wearing the bag, and let a smaller you handle the rest of the maze from there. In code: the recursive call.
+- **Un-choose.** You are back at this junction. Take that same hat out of the bag before trying the next one. Eraser. In code: `path.pop()`.
 
-## The dance
-
-You stand at the pile. You repeat this for every hat you could pick:
-
-1. **Choose** - pick one hat and put it in your bag. This is the pencil mark. In code it is `path.push(hat)`.
-
-2. **Explore** - walk deeper with the bag on your back. You let your intern go explore the rest of the shop. In code it is the recursive call `dfs(...)`.
-
-3. **Un-choose** - you came back. Take that same hat back out of the bag. This is the eraser. In code it is `path.pop()`.
-
-That is it. Choose, explore, un-choose. Pencil, walk, eraser.
+Hat on, explore, hat off. Pencil, walk, eraser. Say it until it is reflex, because every backtracking solution ever written is those three lines inside a loop, plus a place to decide "am I at the prize yet?" and a place to check "is this corridor already a dead end?"
 
 ```js
-// the only template you ever need for backtracking
+// the only template you ever need, costumes optional
 function dfs(start, path) {
   if path is already a complete answer:
-    answer.push(copy of path) // copy, because path will keep changing
+    ans.push(copy of path) // copy, because the bag will keep changing
     return
 
-  // try every hallway at this intersection
-  for choice in allChoices from this point:
-    if choice is not allowed here: // pruning, like in [[foundations/core-patterns]]
-      continue
+  for choice in every choice available from here:
+    if choice is not allowed here:
+      continue // prune, this corridor is a visible dead end
 
-    path.push(choice)   // 1. choose - pencil
-
-    dfs(nextStart, path) // 2. explore - send intern deeper
-
-    path.pop()           // 3. un-choose - eraser, so next choice starts clean
+    path.push(choice) // 1. choose, pencil line drawn
+    dfs(nextStart, path) // 2. explore, smaller you goes deeper
+    path.pop() // 3. un-choose, eraser, bag restored for the next choice
 }
 ```
 
-Read that loop again. The `push` is before the call, the `pop` is after the call, at the same indentation level. They hug the recursive call like a sandwich. If you put the pop inside the recursion or forget it completely, your bag gets heavier and heavier and you end up wearing five hats at once when the next intern was supposed to try one hat.
+Stare at the sandwich. The `push` is before the recursive call, the `pop` is after it, same indentation, hugging the call like two arms. That hug is the whole craft. Forget the pop and the bag never empties: try hats `a`, then `b`, then `c` from an empty bag, and without un-choosing the bag reads `[a, b, c]` with all three hats worn at once, when the second try was supposed to be `[b]` alone. Every "my answers are all wrong subsets of each other" bug is a missing eraser.
 
-## Why you must erase
+The reason the bag must be shared, one bag handed down to every smaller you, is the state idea from [[foundations/core-patterns]]: the bag is everything chosen so far, the pockets of the current walker. Each deeper call needs to see all choices above it, or it cannot know what is already used, what the running total is, or which letters are taken. So choices are added on the way down and removed on the way back up, and at any instant the bag is exactly the path from the maze entrance to where you stand. In [[backtracking/word-search]] the bag will not be a list at all, it will be chalk marks on the board itself, but the sandwich survives: mark before recursing, unmark after.
 
-Your `path` is one shared bag. Not a new bag per intern. Every intern is using the same bag you handed them. In [[foundations/core-patterns]] we said state is what is in your pockets right now. This bag is your state. If you do not undo the choice, the next loop iteration sees a dirty bag.
+Two tiny details break more first attempts than the dance itself:
 
-Quick play with hats `[a, b, c]`:
+- **Copy when you save.** When the bag is a complete answer, store a copy: `ans.push(copy of path)`. Store the bag itself and later pops will empty your saved answers one by one, because every saved answer was secretly the same bag. The recursion classics note in [[recursion/recursion-classics]] hit the same trap with subsets and permutations, whose solutions also copy at the leaf.
+- **Prune before you choose.** Before the pencil touches paper, ask whether this choice can ever reach the prize. A queen placed where another queen already glares, a price that overshoots the target, a letter tile that does not match: all dead ends visible from the junction. Checking first means the smaller you is never sent down a corridor that was doomed at the door.
 
-- choose `a`, explore, un-choose `a` -> bag is `[]` again
-- choose `b`, explore, un-choose `b` -> bag is `[]` again
-- choose `c`, explore, un-choose `c` -> bag is `[]` again
-
-Without the pop, second try bag would be `[a, b]` instead of `[b]`. That is how you get wrong answers and very confusing bugs.
-
-For grid problems like [[backtracking/word-search]] the bag is the board itself. Choose means mark `board[r][c] = '#'` meaning visited, un-choose means restore `board[r][c] = original`. Same dance, just the floor tiles are your bag.
-
-## The two tiny details that break everyone
-
-1. **Copy when you save.** When you find an answer you push a copy, not the bag itself. `answer.push([...path])` or `answer.push(path.slice())`. If you push the bag, later pops will empty your answer too because it is the same object.
-
-2. **Prune early.** Before you even choose, ask "can this choice ever lead to a party?" In [[backtracking/n-queens]] we ask `isSafe`, in [[backtracking/combination-sum]] we ask `sum + choice > target? break`. Checking before the push saves you from sending interns into obvious walls.
-
-## How to remember it forever
-
-Hat on, look in mirror, hat off. Or pencil mark, walk, eraser. Say it out loud when you code. Choose, explore, un-choose.
-
-Every page from here on is just that dance with a different costume shop:
-
-- [[backtracking/subsets-permutations-combinations]] - the shop rules for who you can pick change slightly.
-- [[backtracking/combination-sum]] - same dance but the bouncer says stop if your total goes over.
-- [[backtracking/n-queens]] - same dance but the warden says queens cannot see each other.
-- [[backtracking/word-search]] - same dance but you draw on floor tiles and you cannot step twice.
-- [[backtracking/generate-parentheses]] - same dance but you can only add `(` if you have some left.
-
-Learn this one page and you have learned 80 percent of the whole chapter.
+Maya holds up a hat, puts it on, takes it off. "Again," she says, because she is that kind of game host. Hat on, explore, hat off. Every room from here is this trunk with new rules taped to the lid: [[backtracking/subsets-permutations-combinations]] changes who may be picked, [[backtracking/combination-sum]] adds a running total to the bag, [[backtracking/n-queens]] adds glaring neighbours, [[backtracking/word-search]] swaps the bag for chalk, and [[backtracking/generate-parentheses]] replaces hats with two counters. New rooms, same dance. Learn this page and you have learned eighty percent of the chapter.
