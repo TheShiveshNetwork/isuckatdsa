@@ -45,7 +45,7 @@ function levelOrder(root) {
   if root == null:
     return []
   out = []
-  line = queue holding root // breadth-first: the [[queue]] chapter's line, now vertical
+  line = queue holding root // breadth-first: the queue chapter's line, now vertical
   while line is not empty:
     node = line.popFront()
     out.push(node.val)
