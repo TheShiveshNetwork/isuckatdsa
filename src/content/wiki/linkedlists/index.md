@@ -11,7 +11,7 @@ chapter: "4"
 
 ### Overview
 
-The morning after the hashing party, Maya is gone. No goodbye note through the cafe door, because Maya does not do ordinary. What she leaves under your coffee cup is a single clue card, her handwriting on the back: *Find the safehouse. Start where the arrow starts. Do not lose the first card, or the trail dies.* Welcome to the spy version of [[arrays]]: in the apartment building every door had a number, and here the numbers are gone. Each card holds a clue, and an arrow pointing to the next card's hiding place. Follow the arrows and you walk the whole trail. Lose the first card's address and no amount of cleverness reconstructs the route.
+The morning after the hashing party, Maya is gone. No goodbye note through the cafe door, because Maya does not do ordinary. What she leaves under your coffee cup is a single clue card, her handwriting on the back: _Find the safehouse. Start where the arrow starts. Do not lose the first card, or the trail dies._ Welcome to the spy version of [[arrays]]: in the apartment building every door had a number, and here the numbers are gone. Each card holds a clue, and an arrow pointing to the next card's hiding place. Follow the arrows and you walk the whole trail. Lose the first card's address and no amount of cleverness reconstructs the route.
 
 Each node holds just two things: a value, and `next`, an arrow to the next node. The last node's `next` is `null`, which means nothing comes after it. Written out, a list looks like this:
 
@@ -36,4 +36,4 @@ Here is the order of the chapter. Each note adds one move, and the later notes r
 
 The one habit under all of these: before you overwrite an arrow, save where it used to point. Most linked list bugs are not logic bugs. They are lost lists.
 
-Post-credit scene: you find the safehouse at the end of the arrows, an empty storeroom with one card taped inside the door. *Good,* it says. *You can follow a trail. Now learn what happens when the trail has a fake first card, because everyone in this business plants one.*
+Post-credit scene: you find the safehouse at the end of the arrows, an empty storeroom with one card taped inside the door. _Good,_ it says. _You can follow a trail. Now learn what happens when the trail has a fake first card, because everyone in this business plants one._

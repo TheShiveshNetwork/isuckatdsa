@@ -11,7 +11,7 @@ chapter: "4.3"
 
 ### Overview
 
-Halfway along Maya's trail, one card makes you stop and laugh out loud in the empty cafe. The clue says, in her neatest handwriting: *This route was written backwards on purpose. Flip every arrow. Do not rewrite a single card.* Reversing a route in [[arrays]] really is easy, swap the ends walking inward, like [[arrays/two-pointers]]. A singly linked trail gives you no such luxury.
+Halfway along Maya's trail, one card makes you stop and laugh out loud in the empty cafe. The clue says, in her neatest handwriting: _This route was written backwards on purpose. Flip every arrow. Do not rewrite a single card._ Reversing a route in [[arrays]] really is easy, swap the ends walking inward, like [[arrays/two-pointers]]. A singly linked trail gives you no such luxury.
 
 `1 -> 2 -> 3 -> null` becomes `null <- 1 <- 2 <- 3`, which read from the new head is `3 -> 2 -> 1 -> null`.
 
@@ -45,4 +45,4 @@ Empty and single-node lists need no special case. With `head` as `null`, the loo
 
 This one function comes back later in the chapter: the palindrome check flips the second half of the list with it, then compares. Learn the save-first step here and that problem gets much smaller.
 
-Post-credit scene: the reversed trail leads somewhere plastic and familiar, two sorted routes taped to a cafe table, waiting to be zipped into one. Maya's handwriting on the envelope: *Now join them without copying a single card, agent.*
+Post-credit scene: the reversed trail leads somewhere plastic and familiar, two sorted routes taped to a cafe table, waiting to be zipped into one. Maya's handwriting on the envelope: _Now join them without copying a single card, agent._

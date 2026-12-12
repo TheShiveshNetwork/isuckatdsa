@@ -30,15 +30,15 @@ Two half dolls stand side by side in the lamplight, each holding half a painted 
 function sumRange(nums, lo, hi) {
   // the range is nums[lo] up to but not including nums[hi]
   if (lo >= hi) {
-    return 0 // empty piece, smallest doll
+    return 0; // empty piece, smallest doll
   }
   if (hi - lo == 1) {
-    return nums[lo] // single item piece, also a smallest doll
+    return nums[lo]; // single item piece, also a smallest doll
   }
-  mid = (lo + hi) / 2 // floor of the middle, halves differ by at most one
-  leftSum = sumRange(nums, lo, mid) // first half doll, solved by a smaller you
-  rightSum = sumRange(nums, mid, hi) // second half doll, same trust
-  return leftSum + rightSum // combine with one plain addition
+  mid = (lo + hi) / 2; // floor of the middle, halves differ by at most one
+  leftSum = sumRange(nums, lo, mid); // first half doll, solved by a smaller you
+  rightSum = sumRange(nums, mid, hi); // second half doll, same trust
+  return leftSum + rightSum; // combine with one plain addition
 }
 ```
 

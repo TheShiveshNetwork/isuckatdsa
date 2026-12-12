@@ -45,4 +45,4 @@ Three things to keep straight:
 
 Whenever a problem changes the head, inserts at the front, or builds a new list arrow by arrow, start with a dummy. It is one extra node, and it deletes a whole branch of `if` statements.
 
-Post-credit scene: the decoy card works so well Maya tapes a second one to your own notebook, just in case. *Every first step in this job gets a fake front,* the margin note says. *Next station: two agents, one courier, no hiding.*
+Post-credit scene: the decoy card works so well Maya tapes a second one to your own notebook, just in case. _Every first step in this job gets a fake front,_ the margin note says. _Next station: two agents, one courier, no hiding._

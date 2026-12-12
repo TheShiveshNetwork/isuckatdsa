@@ -23,9 +23,9 @@ The dealt dolls fan out across the counter: a chain, a pair of twins, a box of b
 // fib(5) == 5, computed the expensive way - correct answers, wasteful shelf
 function fib(n) {
   if (n <= 1) {
-    return n // smallest dolls: fib(0) is 0, fib(1) is 1
+    return n; // smallest dolls: fib(0) is 0, fib(1) is 1
   }
-  return fib(n - 1) + fib(n - 2) // two smaller dolls, and their children overlap
+  return fib(n - 1) + fib(n - 2); // two smaller dolls, and their children overlap
 }
 ```
 

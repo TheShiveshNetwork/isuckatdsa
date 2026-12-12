@@ -17,13 +17,13 @@ Each operation is a per-lamp rule applied independently down the whole row, whic
 
 ```js
 // the four gestures on the board, lamp by lamp
-a = 12 // 1100
-b = 10 // 1010
-a & b // AND:  1000 = 8,  lit only where both rows lit
-a | b // OR:   1110 = 14, lit where either row lit
-a ^ b // XOR:  0110 = 6,  lit where exactly one row lit
-a << 1 // shift left:  11000 = 24, every lamp walks one place up, value doubles
-a >> 1 // shift right: 0110 = 6,  every lamp walks one place down, value halves, floor
+a = 12; // 1100
+b = 10; // 1010
+a & b; // AND:  1000 = 8,  lit only where both rows lit
+a | b; // OR:   1110 = 14, lit where either row lit
+a ^ b; // XOR:  0110 = 6,  lit where exactly one row lit
+a << 1; // shift left:  11000 = 24, every lamp walks one place up, value doubles
+a >> 1; // shift right: 0110 = 6,  every lamp walks one place down, value halves, floor
 ```
 
 Shifts are the row sliding as a whole. Left shift by one moves every lamp to the next higher place, zeros pouring in at the bottom, exactly multiplying by two, lamps walking off the top edge are lost in fixed-width land. Right shift by one moves lamps down, flooring the division by two for non-negative numbers, zeros pouring in at the top for the logical flavour most languages use on non-negative values. Shifting by `k` multiplies or divides by `2^k`, which is why `1 << n` builds the mask with only lamp `n` lit, the switch-flipping tool [[dp/bitmask-dp]] borrowed for visited sets, and why `x >> k` extracts the high part of a number while `x & ((1 << k) - 1)` isolates its low `k` lamps, a mask of `k` ones built by shifting.

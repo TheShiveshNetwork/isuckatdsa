@@ -11,7 +11,7 @@ chapter: "4.4"
 
 ### Overview
 
-By noon the trail forks. One envelope, left by whoever Maya trusts with her life, holds a sorted route: cards `1 -> 3 -> 5`, locations in rising order. A second, taped under the counter, holds its partner route `2 -> 4`. Somewhere ahead the two trails must join into one clean route, `1 -> 2 -> 3 -> 4 -> 5`, and Maya's margin note is pure handler poetry: *Do not copy the cards. Relink them. A copied trail is a trail somebody else can plant.*
+By noon the trail forks. One envelope, left by whoever Maya trusts with her life, holds a sorted route: cards `1 -> 3 -> 5`, locations in rising order. A second, taped under the counter, holds its partner route `2 -> 4`. Somewhere ahead the two trails must join into one clean route, `1 -> 2 -> 3 -> 4 -> 5`, and Maya's margin note is pure handler poetry: _Do not copy the cards. Relink them. A copied trail is a trail somebody else can plant._
 
 The rule is simple because both inputs are sorted. At any moment, the smallest node not yet placed is whichever of the two current heads is smaller. So compare the two heads, attach the smaller one to the end of the result, and advance that list's head by one. Repeat until one list runs out. At that point the other list is already sorted and already linked, so attach what remains of it in one piece and stop.
 
@@ -51,4 +51,4 @@ This handles two lists. When there are many sorted lists, the same picking-the-s
 
 Whenever two sorted lists need to become one, do not copy values or sort anything. Stand on both heads, always attach the smaller one, and let the dummy node absorb the first step.
 
-Post-credit scene: the merged route runs clean and sorted, and the final card carries a countdown. *Pursuers count from the front,* Maya warns. *You count from the back. One walk. No mistakes.*
+Post-credit scene: the merged route runs clean and sorted, and the final card carries a countdown. _Pursuers count from the front,_ Maya warns. _You count from the back. One walk. No mistakes._

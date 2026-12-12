@@ -35,4 +35,4 @@ One promise and one warning before Maya lifts the first doll. The promise: by th
 
 Remember the chalkboard joke the right way round. To understand recursion, you do not need to understand all of it at once. You need to understand one doll, and trust the smaller ones. Biggest doll first. Go on, open it.
 
-Post-credit scene: inside the smallest doll, taped to its wooden belly, is a note in Maya's grandmother's handwriting that Maya pretends not to have planted there herself. *Stop when the doll is solid. Shrink every time you ask.* Maya reads it upside down and shrugs, a fraction too innocently. "Family tradition," she says.
+Post-credit scene: inside the smallest doll, taped to its wooden belly, is a note in Maya's grandmother's handwriting that Maya pretends not to have planted there herself. _Stop when the doll is solid. Shrink every time you ask._ Maya reads it upside down and shrugs, a fraction too innocently. "Family tradition," she says.

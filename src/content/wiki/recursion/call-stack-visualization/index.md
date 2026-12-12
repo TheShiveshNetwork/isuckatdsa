@@ -24,9 +24,9 @@ The row of opened dolls stands like a line of suspects who have each promised to
 ```js
 function factorial(n) {
   if (n <= 1) {
-    return 1 // smallest doll, answered on the spot, no call made
+    return 1; // smallest doll, answered on the spot, no call made
   }
-  return n * factorial(n - 1) // ask the smaller doll, then multiply when it returns
+  return n * factorial(n - 1); // ask the smaller doll, then multiply when it returns
 }
 ```
 

@@ -11,7 +11,7 @@ chapter: "4.5"
 
 ### Overview
 
-The trail's final challenge arrives as a threat, because Maya could never resist one. A card under the storeroom door reads: *Pursuers are counting from the front to find the compartment. Count from the back instead. The card `n` places from the end is the removable one, the one that houses the safehouse key, and you are allowed one walk to reach it.* Remove the node that is `n` places from the end.
+The trail's final challenge arrives as a threat, because Maya could never resist one. A card under the storeroom door reads: _Pursuers are counting from the front to find the compartment. Count from the back instead. The card `n` places from the end is the removable one, the one that houses the safehouse key, and you are allowed one walk to reach it._ Remove the node that is `n` places from the end.
 
 The straightforward way is two walks: first walk to count the length, then walk to the node just before the target and skip over it. That is correct, and there is nothing wrong with it. But this note is about doing it in one walk, because the one-walk version reuses two earlier moves and shows how they combine: the dummy node from [[linkedlists/dummy-node-trick]] and the two walkers from [[linkedlists/fast-and-slow-pointers]], this time keeping a fixed gap instead of different speeds.
 
@@ -44,4 +44,4 @@ This assumes `n` is valid, between 1 and the length of the list, which is how th
 
 Whenever a list problem counts from the end or asks for a position you cannot compute up front, try a fixed gap between two walkers. The gap does the counting that the missing length cannot.
 
-Post-credit scene: the key compartment is empty, cleaned out, except for a mirror card and a warning. *The last test looks identical from both ends,* it says. *Prove the route reads the same backwards, and try to leave it exactly as you found it.*
+Post-credit scene: the key compartment is empty, cleaned out, except for a mirror card and a warning. _The last test looks identical from both ends,_ it says. _Prove the route reads the same backwards, and try to leave it exactly as you found it._

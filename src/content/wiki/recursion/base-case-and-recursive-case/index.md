@@ -29,9 +29,9 @@ The smallest doll clicks shut under Maya's thumb, solid as a full stop. "There,"
 // sum 1 + 2 + ... + n, one doll layer at a time - O(n) time, O(n) call stack space
 function sumTo(n) {
   if (n == 0) {
-    return 0 // smallest doll: solid, nothing inside, answer known
+    return 0; // smallest doll: solid, nothing inside, answer known
   }
-  return n + sumTo(n - 1) // my piece is n, the smaller doll handles the inside
+  return n + sumTo(n - 1); // my piece is n, the smaller doll handles the inside
 }
 ```
 

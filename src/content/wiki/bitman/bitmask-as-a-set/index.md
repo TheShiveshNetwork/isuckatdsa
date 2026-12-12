@@ -18,16 +18,16 @@ The four gestures are the basics from [[bitman/bitwise-basics]] pointed at membe
 ```js
 // the guest list as switches: test, set, clear, toggle one item by index i
 function has(mask, i) {
-  return (mask & (1 << i)) != 0 // lit means invited
+  return (mask & (1 << i)) != 0; // lit means invited
 }
 function add(mask, i) {
-  return mask | (1 << i) // light the lamp, already lit is harmless
+  return mask | (1 << i); // light the lamp, already lit is harmless
 }
 function remove(mask, i) {
-  return mask & ~(1 << i) // force lamp i dark, every other lamp survives
+  return mask & ~(1 << i); // force lamp i dark, every other lamp survives
 }
 function toggle(mask, i) {
-  return mask ^ (1 << i) // flip lamp i either way
+  return mask ^ (1 << i); // flip lamp i either way
 }
 ```
 
